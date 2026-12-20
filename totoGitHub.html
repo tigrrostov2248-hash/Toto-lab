@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0E14">
+<title>ТотоЛаб · Фонбет Супер15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#0B0E14;--bg1:#10141D;--surface:#151A25;--surface2:#1B2130;--surface3:#232B3E;
+  --line:#27304385;--line2:#35415C;
+  --red:#E8112D;--red2:#FF3B52;--red3:#FF6B4A;--redDeep:#7E0E1D;
+  --green:#2FD574;--lime:#A3E635;--amber:#FFB020;--blue:#3EA6FF;--cyan:#22D3EE;--magenta:#F44FD0;
+  --tx:#F2F5FA;--tx2:#A9B2C4;--tx3:#6E7890;
+  --disp:'Russo One','Arial Black',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Consolas',monospace;
+  --nav-h:58px;--tab-h:46px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--tx);font-family:var(--body);font-size:14px;line-height:1.5;
+  padding-top:calc(var(--nav-h) + var(--tab-h));overflow-x:hidden;min-height:100vh}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0E121B;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--red2),var(--redDeep));border-radius:8px;border:2px solid #0E121B}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.16;will-change:transform}
+.aurora .a1{width:620px;height:620px;left:-180px;top:-160px;background:radial-gradient(circle,#E8112D,transparent 65%);animation:d1 26s ease-in-out infinite alternate}
+.aurora .a2{width:540px;height:540px;right:-160px;top:24%;background:radial-gradient(circle,#1D6FE0,transparent 65%);animation:d2 32s ease-in-out infinite alternate}
+.aurora .a3{width:500px;height:500px;left:30%;bottom:-260px;background:radial-gradient(circle,#0FA35C,transparent 65%);animation:d3 38s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(140px,120px) scale(1.15)}}
+@keyframes d2{to{transform:translate(-120px,-100px) scale(.9)}}
+@keyframes d3{to{transform:translate(-160px,-80px) scale(1.2)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+main,header,.tabbar,footer,.mobile-bar{position:relative;z-index:2}
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;background:rgba(11,14,20,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1280px;margin:0 auto;height:100%;padding:0 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--tx)}
+.logo-name{font-family:var(--disp);font-size:17px;letter-spacing:.05em;line-height:1}
+.logo-name b{color:var(--red2)}
+.logo-sub{font-size:9px;color:var(--tx3);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.nav-spacer{flex:1}
+.age-chip{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--amber);border:1px solid #FFB02055;background:#FFB02012;padding:3px 7px;border-radius:7px}
+.sync-chip{font-family:var(--mono);font-size:10px;color:var(--cyan);border:1px solid #22D3EE44;background:#22D3EE10;padding:3px 8px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.sync-chip.err{color:var(--amber);border-color:#FFB02044;background:#FFB02010}
+.btn{border:1px solid var(--line2);background:var(--surface2);color:var(--tx);font-weight:600;font-size:13px;padding:9px 14px;border-radius:10px;transition:transform .15s,box-shadow .2s,background .2s;display:inline-flex;align-items:center;gap:7px;justify-content:center}
+.btn:hover{background:var(--surface3);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--red),#FF4B2E);border-color:#FF5A4E66;color:#fff;box-shadow:0 4px 18px rgba(232,17,45,.35)}
+.btn.primary:hover{box-shadow:0 6px 26px rgba(232,17,45,.55)}
+.btn.small{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn.danger{border-color:#E8112D55;color:var(--red2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.icon-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--surface2);color:var(--tx2);font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{color:#fff;background:var(--surface3);border-color:var(--red2)}
+.tabbar{position:fixed;top:var(--nav-h);left:0;right:0;height:var(--tab-h);z-index:49;background:rgba(13,16,24,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabbar-inner{max-width:1280px;margin:0 auto;display:flex;gap:2px;padding:0 10px;height:100%;min-width:max-content}
+.tab{flex:none;display:flex;align-items:center;gap:6px;padding:0 14px;height:100%;background:none;border:none;color:var(--tx2);font-weight:600;font-size:13px;position:relative;white-space:nowrap}
+.tab:hover{color:var(--tx)}
+.tab.active{color:#fff}
+.tab.active::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:2.5px;border-radius:2px;background:linear-gradient(90deg,var(--red2),var(--amber))}
+.tab .cnt{font-family:var(--mono);font-size:10px;color:var(--magenta)}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 40px}
+section.tabpage{display:none;animation:pageIn .35s ease}
+section.tabpage.on{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
+.hero{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#171019,#131722 45%,#101A18);padding:20px 22px;margin-bottom:16px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:18px;align-items:center}
+.draw-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;color:var(--cyan);border:1px solid #22D3EE44;background:#22D3EE10;padding:3px 9px;border-radius:20px;letter-spacing:.1em;text-transform:uppercase}
+.draw-tag .pulse{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.draw-num{font-family:var(--disp);font-size:26px;margin:8px 0 2px}
+.draw-num b{color:var(--red2)}
+.draw-dates{color:var(--tx2);font-size:12px;margin-bottom:10px}
+.league-chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:10px;font-weight:600;color:var(--tx2);background:var(--surface2);border:1px solid var(--line);padding:2px 8px;border-radius:20px}
+.jackpot{text-align:center}
+.jackpot-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx2);margin-bottom:5px}
+.jackpot-val{font-family:var(--disp);font-size:clamp(26px,3.2vw,40px);line-height:1.05;background:linear-gradient(100deg,#FF3B52 10%,#FFB020 55%,#F44FD0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(232,17,45,.35))}
+.jackpot-sub{font-size:11px;color:var(--tx3);margin-top:5px}
+.hero-right{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.cd-box{border:1px solid #E8112D44;background:linear-gradient(135deg,#1E1016,#151A25);border-radius:12px;padding:10px 15px;text-align:right;min-width:190px}
+.cd-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.cd-val{font-family:var(--mono);font-size:26px;font-weight:700;color:#fff;text-shadow:0 0 16px rgba(232,17,45,.6);font-variant-numeric:tabular-nums}
+.pool-line{font-size:12px;color:var(--tx2)}
+.pool-line b{font-family:var(--mono);color:var(--cyan)}
+.prov-badge{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--green);border:1px solid #2FD57444;padding:3px 8px;border-radius:7px}
+.prov-badge.recon{color:var(--amber);border-color:#FFB02044}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.side-col{position:sticky;top:calc(var(--nav-h) + var(--tab-h) + 12px);max-height:calc(100vh - var(--nav-h) - var(--tab-h) - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:3px;padding-bottom:6px}
+.panel{background:linear-gradient(180deg,var(--surface),var(--bg1));border:1px solid var(--line);border-radius:15px;padding:16px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.panel-title{font-family:var(--disp);font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.panel-title em{font-style:normal;color:var(--red2)}
+.panel-sub{font-size:10px;color:var(--tx3)}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:11px}
+.search-wrap{position:relative;flex:1;min-width:160px}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.5}
+.input,.select{background:var(--surface2);border:1px solid var(--line2);color:var(--tx);border-radius:10px;padding:8px 11px;font-size:13px;transition:border .2s;width:100%}
+.input:focus,.select:focus{border-color:var(--red2);outline:none}
+.search-wrap .input{padding-left:32px}
+.select{width:auto;appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23A9B2C4' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.count-note{font-size:11px;color:var(--tx3);font-family:var(--mono);white-space:nowrap}
+.bulkbar{display:none;align-items:center;gap:7px;flex-wrap:wrap;background:linear-gradient(90deg,#241326,#1A1B2E);border:1px solid #F44FD044;border-radius:11px;padding:8px 11px;margin-bottom:11px}
+.bulkbar.show{display:flex}
+.bulk-count{font-family:var(--mono);font-size:11px;color:var(--magenta);font-weight:700;margin-right:3px}
+.bulk-btn{font-size:11px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--surface2);color:var(--tx)}
+.bulk-btn:hover{border-color:var(--magenta);color:#fff}
+.bulk-close{margin-left:auto}
+.mrow{background:linear-gradient(180deg,var(--surface),#131824);border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:13px;padding:12px 14px;margin-bottom:9px}
+.mrow:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.mrow.conf-hi{border-left-color:var(--green)}
+.mrow.conf-mid{border-left-color:var(--amber)}
+.mrow.conf-lo{border-left-color:var(--red2)}
+.mrow-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px}
+.check{position:relative;width:19px;height:19px;flex:none;margin-top:2px}
+.check input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:1}
+.check span{position:absolute;inset:0;border:1.6px solid var(--line2);border-radius:6px;background:var(--surface2)}
+.check input:checked+span{background:linear-gradient(135deg,var(--magenta),#B03BF4);border-color:var(--magenta)}
+.check input:checked+span::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800}
+.m-teams{flex:1;min-width:0}
+.m-names{font-weight:700;font-size:14px}
+.m-names .vs{color:var(--tx3);font-weight:400;font-size:11px;margin:0 5px}
+.m-sub{font-size:10.5px;color:var(--tx3);margin-top:2px;display:flex;flex-wrap:wrap;gap:3px 9px;align-items:center}
+.m-sub .lg{color:var(--cyan);font-weight:600}
+.m-badges{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:190px}
+.badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.badge.ok{color:var(--green);background:#2FD57414;border:1px solid #2FD57440}
+.badge.warn{color:var(--amber);background:#FFB02014;border:1px solid #FFB02040}
+.badge.value{color:var(--magenta);background:#F44FD014;border:1px solid #F44FD040}
+.badge.skew{color:var(--cyan);background:#22D3EE14;border:1px solid #22D3EE40}
+.info-btn{flex:none;font-size:11px;font-weight:600;color:var(--blue);background:#3EA6FF10;border:1px solid #3EA6FF33;padding:4px 9px;border-radius:8px}
+.src-rows{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px 8px;font-family:var(--mono);font-size:10.5px;margin-bottom:8px;align-items:center}
+.src-rows .h{color:var(--tx3);font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.src-rows .lab{font-weight:700}
+.src-rows .lab.pool{color:var(--magenta)}
+.src-rows .lab.bk{color:var(--amber)}
+.src-rows .lab.pin{color:var(--cyan)}
+.src-rows .cell{text-align:right;color:var(--tx2)}
+.src-rows .cell.hot{color:#fff;font-weight:700}
+.m-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pick-btn{position:relative;border:1px solid var(--line2);background:var(--surface2);border-radius:10px;padding:7px 9px;text-align:left;color:var(--tx);overflow:hidden}
+.pick-btn:hover{border-color:var(--red2);transform:translateY(-1px)}
+.pick-btn:active{transform:scale(.97)}
+.pick-btn.on{background:linear-gradient(135deg,#3A0D16,#57101F);border-color:var(--red2);box-shadow:0 0 14px rgba(232,17,45,.35)}
+.pick-btn.on::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red2),var(--amber))}
+.pk-top{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.pk-label{font-family:var(--disp);font-size:15px;color:var(--tx2)}
+.pick-btn.on .pk-label{color:#fff}
+.pk-prob{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan)}
+.pk-val{position:absolute;top:5px;right:7px;font-size:8px;font-weight:800;color:var(--magenta)}
+.empty{border:1px dashed var(--line2);border-radius:13px;padding:30px 18px;text-align:center;color:var(--tx2)}
+.empty b{display:block;font-size:14px;color:var(--tx);margin-bottom:5px}
+.ctl{margin-bottom:11px}
+.ctl-label{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:5px}
+.ctl-val{font-family:var(--mono);font-size:11px;color:var(--amber);font-weight:700}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:linear-gradient(90deg,var(--red) 0,var(--red2) var(--p,50%),#2A3348 var(--p,50%));background-size:100% 5px;background-position:center;background-repeat:no-repeat;cursor:pointer;border-radius:4px}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--red2);box-shadow:0 0 10px rgba(232,17,45,.65)}
+.ctl-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}
+.stepper{display:flex;align-items:center;gap:7px}
+.step-btn{width:29px;height:29px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);color:#fff;font-size:15px;font-weight:700}
+.step-btn:hover{border-color:var(--red2);background:var(--surface3)}
+.step-val{font-family:var(--mono);font-size:15px;font-weight:700;min-width:24px;text-align:center;color:var(--amber)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:3px 0}
+.switch-row .lbl{font-size:11px;font-weight:600;color:var(--tx2)}
+.switch{position:relative;width:38px;height:21px;flex:none}
+.switch input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:20px;background:var(--surface3);border:1px solid var(--line2)}
+.switch i::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--tx3)}
+.switch input:checked+i{background:linear-gradient(90deg,var(--redDeep),var(--red));border-color:var(--red2)}
+.switch input:checked+i::after{left:19px;background:#fff}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.btn-row .btn{flex:1;min-width:90px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:12px 0}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:11px}
+.dot{width:21px;height:21px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700}
+.dot.s0{border:1.4px dashed var(--line2);color:var(--tx3)}
+.dot.s1{background:linear-gradient(135deg,var(--red),#B0122A);color:#fff}
+.dot.s2{background:linear-gradient(135deg,#B87708,var(--amber));color:#1A1206}
+.dot.s3{background:linear-gradient(135deg,#A62C92,var(--magenta));color:#fff}
+.warn-box{border-radius:10px;padding:9px 11px;font-size:11.5px;margin-bottom:11px;border:1px solid;line-height:1.45}
+.warn-box.info{color:var(--blue);border-color:#3EA6FF44;background:#3EA6FF0D}
+.warn-box.warn{color:var(--amber);border-color:#FFB02044;background:#FFB0200D}
+.warn-box.danger{color:var(--red2);border-color:#E8112D55;background:#E8112D0F}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat-label{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3)}
+.stat-val{font-family:var(--mono);font-size:16px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat-val.red{color:var(--red2)}.stat-val.green{color:var(--green)}.stat-val.amber{color:var(--amber)}.stat-val.cyan{color:var(--cyan)}.stat-val.magenta{color:var(--magenta)}
+.ev-line{display:flex;align-items:baseline;justify-content:space-between;gap:9px;background:linear-gradient(90deg,#1C1220,#151A25);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin-bottom:9px}
+.ev-line .lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.ev-line .val{font-family:var(--mono);font-size:18px;font-weight:700}
+.ev-line .roi{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px}
+.advice{font-size:11.5px;color:var(--tx2);line-height:1.5;margin-bottom:11px}
+.advice b{color:var(--tx)}
+.advice .neg{color:var(--red2);font-weight:700}.advice .pos{color:var(--green);font-weight:700}.advice .wrn{color:var(--amber);font-weight:700}
+.ticket-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ticket-actions .wide{grid-column:1/-1}
+.import-link{margin-top:9px;text-align:center}
+.import-link button{background:none;border:none;color:var(--tx3);font-size:11px;text-decoration:underline dotted}
+.flash{animation:flash .4s ease}
+@keyframes flash{30%{transform:scale(1.08);color:#fff}}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.sec-title{font-family:var(--disp);font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.sec-title em{font-style:normal;color:var(--red2)}
+.sec-sub{font-size:11.5px;color:var(--tx3)}
+.an-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:linear-gradient(180deg,var(--surface),var(--bg1));border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}
+.card.span7{grid-column:span 7}.card.span5{grid-column:span 5}.card.span12{grid-column:span 12}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin-bottom:11px;flex-wrap:wrap}
+.card-title{font-family:var(--disp);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.card-note{font-size:10px;color:var(--tx3)}
+.dist-note{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-top:7px}
+.dist-svg{width:100%;height:auto;display:block}
+.ev-big{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.ev-big.neg{color:var(--red2)}
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="return false">
+      <svg width="30" height="30" viewBox="0 0 34 34"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B52"/><stop offset="1" stop-color="#9E0F22"/></linearGradient></defs><path d="M17 2l13 7.5v15L17 32 4 24.5v-15z" fill="url(#lg)"/><path d="M17 9l6.5 3.8v7.4L17 24l-6.5-3.8v-7.4z" fill="#0B0E14"/><circle cx="17" cy="16.6" r="3.1" fill="#FFB020"/></svg>
+      <span><span class="logo-name">ТОТО<b>·</b>ЛАБ</span><div class="logo-sub">фонбет супер15 · обучение</div></span>
+    </a>
+    <div class="nav-spacer"></div>
+    <span class="sync-chip" id="syncChip" title="Статус автообновления">⟳ снимок</span>
+    <span class="age-chip">18+</span>
+    <button class="btn primary small" id="navGenerate">⚡ Собрать</button>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Разделы">
+  <div class="tabbar-inner">
+    <button class="tab active" data-tab="draw">🎯 Тираж</button>
+    <button class="tab" data-tab="coupon">🎟 Купон</button>
+    <button class="tab" data-tab="analytics">📊 Аналитика</button>
+    <button class="tab" data-tab="backtest">🧪 Бэктест</button>
+    <button class="tab" data-tab="learn">🧠 Обучение <span class="cnt" id="learnCnt"></span></button>
+    <button class="tab" data-tab="saved">💾 Купоны <span class="cnt" id="savedCnt"></span></button>
+  </div>
+</nav>
+
+<main>
+<section class="tabpage on" id="tab-draw">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="draw-tag"><span class="pulse"></span> приём ставок открыт</span>
+        <div class="draw-num">Тираж <b id="drawNum">№ 72</b></div>
+        <div class="draw-dates" id="drawDates">—</div>
+        <div class="league-chips" id="leagueChips"></div>
+      </div>
+      <div class="jackpot">
+        <div class="jackpot-label">Суперприз · джекпот</div>
+        <div class="jackpot-val" id="jackpotVal">0 ₽</div>
+        <div class="jackpot-sub">за 15 из 15 · разыгрывается каждый тираж</div>
+      </div>
+      <div class="hero-right">
+        <div class="cd-box"><div class="cd-label">до старта тиража</div><div class="cd-val" id="cd">--:--:--</div></div>
+        <div class="pool-line">Пул: <b id="poolVal">—</b> · фонд <b id="fundVal">—</b></div>
+        <span class="prov-badge" id="provBadge" title="Источник данных">РЕАЛЬНЫЙ СНИМОК</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="matches-col">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.6" stroke="#A9B2C4" stroke-width="1.6"/><path d="M9.6 9.6L13 13" stroke="#A9B2C4" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input class="input" id="searchInput" type="search" placeholder="Поиск команды…" autocomplete="off">
+        </div>
+        <select class="select" id="leagueFilter" aria-label="Лига"><option value="all">Все лиги</option></select>
+        <select class="select" id="sortSelect" aria-label="Сортировка">
+          <option value="time">По времени</option><option value="conf">По уверенности</option>
+          <option value="risk">По риску</option><option value="value">По вэлью</option><option value="skew">По перекосу</option>
+        </select>
+        <span class="count-note" id="matchCount"></span>
+      </div>
+      <div class="bulkbar" id="bulkBar">
+        <span class="bulk-count" id="bulkCount">0 выбрано</span>
+        <button class="bulk-btn" id="bulkFav">★ Фаворит</button>
+        <button class="bulk-btn" id="bulkDouble">◐ Двойка</button>
+        <button class="bulk-btn" id="bulkClear">✕ Очистить</button>
+        <button class="icon-btn bulk-close" id="bulkClose" title="Снять выделение">✕</button>
+      </div>
+      <div id="matchList"></div>
+      <div class="empty" id="emptyMatches" hidden><b>Ничего не найдено</b>Сбросьте поиск или фильтр лиги.<div style="margin-top:10px"><button class="btn small" id="resetFilters">Сбросить фильтры</button></div></div>
+    </div>
+
+    <aside class="side-col">
+      <div class="panel" id="controls">
+        <div class="panel-head">
+          <div><div class="panel-title">Модель <em>и бюджет</em></div><div class="panel-sub">всё применяется мгновенно</div></div>
+          <button class="icon-btn" id="btnResetModel" title="Сбросить настройки">⟲</button>
+        </div>
+        <div class="ctl"><div class="ctl-label"><span>Стратегия сборки</span></div>
+          <select class="select" id="strategySelect" style="width:100%">
+            <option value="fav">Фавориты · максимум P(угадать)</option>
+            <option value="smart">Смарт-двойки · страховка рисковых</option>
+            <option value="anti">Анти-публика · вэлью против толпы</option>
+            <option value="manual">Вручную · мои исходы</option>
+          </select></div>
+        <div class="ctl"><div class="ctl-label"><span>Вес БК в ансамбле (остальное — Pinnacle)</span><span class="ctl-val" id="wBVal"></span></div><input type="range" class="range" id="wB" min="5" max="95" step="1"></div>
+        <div class="ctl"><div class="ctl-label"><span>Температура (резкость)</span><span class="ctl-val" id="tempVal"></span></div><input type="range" class="range" id="temp" min="70" max="160" step="1"></div>
+        <div class="ctl"><div class="ctl-label"><span>Комиссия оператора</span><span class="ctl-val" id="rakeVal"></span></div><input type="range" class="range" id="rake" min="5" max="30" step="1"></div>
+        <div class="divider"></div>
+        <div class="ctl-grid">
+          <div class="ctl"><div class="ctl-label"><span>Двойки (смарт)</span></div>
+            <div class="stepper"><button class="step-btn" id="doublesMinus">−</button><span class="step-val" id="doublesVal">3</span><button class="step-btn" id="doublesPlus">+</button></div></div>
+          <div class="ctl"><div class="ctl-label"><span>Цена колонки</span></div>
+            <select class="select" id="colSelect" style="width:100%"><option value="50">50 ₽</option><option value="100">100 ₽</option><option value="200">200 ₽</option></select></div>
+        </div>
+        <div class="ctl"><div class="ctl-label"><span>Мой банк, ₽</span></div><input class="input" id="bankInput" type="number" min="0" step="100" inputmode="numeric"></div>
+        <div class="switch-row"><span class="lbl">Показывать три источника %</span><label class="switch"><input type="checkbox" id="srcToggle" checked><i></i></label></div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnGenerate">⚡ Собрать</button>
+          <button class="btn" id="btnRefresh" title="Автообновление с сайтов">⟳ Обновить</button>
+        </div>
+      </div>
+
+      <div class="panel" id="ticket">
+        <div class="panel-head"><div><div class="panel-title">Купон <em>тото·15</em></div><div class="panel-sub">приз от 9 из 15</div></div><span class="badge value" id="ticketStrategy">—</span></div>
+        <div class="dots" id="dots"></div>
+        <div class="warn-box info" id="ticketWarn" hidden></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-label">Комбинации</div><div class="stat-val amber" id="statCombos">—</div></div>
+          <div class="stat"><div class="stat-label">Стоимость</div><div class="stat-val red" id="statCost">—</div></div>
+          <div class="stat"><div class="stat-label">Шанс 9+</div><div class="stat-val green" id="statP9">—</div></div>
+          <div class="stat"><div class="stat-label">Шанс 12+</div><div class="stat-val cyan" id="statP12">—</div></div>
+          <div class="stat"><div class="stat-label">Шанс 15</div><div class="stat-val magenta" id="statP15">—</div></div>
+          <div class="stat"><div class="stat-label">Ожид. угаданных</div><div class="stat-val" id="statExp">—</div></div>
+        </div>
+        <div class="ev-line"><span class="lbl">Матожидание</span><span class="val" id="evVal">—</span><span class="roi" id="evRoi"></span></div>
+        <div class="advice" id="advice"></div>
+        <div class="ticket-actions">
+          <button class="btn primary wide" id="btnSave">💾 Сохранить купон</button>
+          <button class="btn" id="btnExport">⬇ JSON</button>
+          <button class="btn" id="btnCopy">📋 Копировать</button>
+        </div>
+        <div class="import-link"><button id="btnImport">Импортировать тираж / купон (JSON)…</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="tabpage" id="tab-coupon">
+  <div class="sec-head"><h2 class="sec-title">Купон <em>и перекосы</em></h2><span class="sec-sub">выбранные исходы · где толпа расходится с рынком</span></div>
+  <div class="an-grid">
+    <div class="card span7"><div class="card-head"><span class="card-title">Выбранные исходы</span><span class="card-note" id="couponNote">—</span></div><div id="couponList"></div></div>
+    <div class="card span5"><div class="card-head"><span class="card-title">Топ-перекосы пула</span><span class="card-note">Пул − БК / Пул − Pin, п.п.</span></div><div id="skewList"></div></div>
+  </div>
+</section>
+
+<section class="tabpage" id="tab-analytics">
+  <div class="sec-head"><h2 class="sec-title">Аналитика <em>купона</em></h2><span class="sec-sub">точные вероятности (DP) · реальная разбивка фонда · симуляция банка</span></div>
+  <div class="an-grid">
+    <div class="card span7 reveal"><div class="card-head"><span class="card-title">Шансы на призовые категории</span><span class="card-note" id="distMiss">—</span></div><div id="distChart"></div><div class="dist-note" id="distExp">—</div></div>
+    <div class="card span5 reveal"><div class="card-head"><span class="card-title">Матожидание ставки</span><span class="card-note">EV на 1 купон</span></div>
+      <div class="ev-big" id="evBig">—</div><span class="ev-roi" id="evBigRoi"></span>
+      <div class="ev-kv"><span>Стоимость купона</span><b id="evCost">—</b></div>
+      <div class="ev-kv"><span>Шанс любого приза (9+)</span><b id="evAny">—</b></div>
+      <div class="ev-kv"><span>Доля банка в ставке</span><b id="evBankPct">—</b></div>
+      <p class="ev-note" id="evNote"></p></div>
+    <div class="card span7 reveal"><div class="card-head"><span class="card-title">Призовые категории · оценка выплат</span><span class="card-note">фонд = пул × (1 − комиссия)</span></div>
+      <div class="cat-scroll"><table class="cat-table"><thead><tr><th>Категория</th><th>Шанс</th><th>Победителей ≈</th><th>Выплата ≈</th><th>Вклад в EV</th></tr></thead><tbody id="catBody"></tbody><tfoot><tr><td>Итого (до вычета ставки)</td><td id="catPsum">—</td><td></td><td></td><td id="catEv">—</td></tr></tfoot></table></div></div>
+    <div class="card span5 reveal"><div class="card-head"><span class="card-title">Симуляция банка · 120 тиражей</span><span class="card-note">240 путей</span></div><div class="sim-wrap"><canvas id="simCanvas"></canvas></div><p class="sim-note" id="simNote">—</p></div>
+  </div>
+  <details class="method reveal"><summary>Как это считается — честно о математике</summary>
+    <p><b>Истина.</b> Ансамбль БК и Pinnacle (вес настраивается и обучается). Пул используется как «толпа» для вэлью и оценки выплат, не как истина. Температурная калибровка применяется к ансамблю.</p>
+    <p><b>Вероятности.</b> Распределение числа угаданных — точная свёртка Бернулли (DP), без Монте-Карло-шума. Для купона с двойками категория k — шанс лучшей колонки; EV консервативный (снизу).</p>
+    <p><b>Выплаты.</b> Фонд = пул × (1 − комиссия). Реальная разбивка Супер15: 9=32%, 10=18%, 11–14=по 10%, 15=10% + джекпот. Победители оцениваются по распределению пула; выплата_k = (фонд×доля_k + джекпот при 15)/(победители_k+1).</p>
+    <p><b>Главное.</b> Тотализатор — игра с отрицательным матожиданием при комиссии. Обучение улучшает калибровку, а не гарантирует прибыль. Данные №72 — реальный снимок; учебный архив для бэктеста помечен как реконструкция по открытым агрегатам Super15 и заменяется реальными завершёнными тиражами по мере автообновления.</p>
+  </details>
+</section>
+
+<section class="tabpage" id="tab-backtest">
+  <div class="sec-head"><h2 class="sec-title">Бэктест <em>стратегий</em></h2><span class="sec-sub">прогон на архиве при банке 1000 ₽ и колонке 50 ₽ · честный вердикт</span></div>
+  <div class="bt-controls">
+    <button class="btn primary" id="btRun">▶ Прогнать бэктест</button>
+    <span class="count-note" id="btInfo">—</span>
+  </div>
+  <div class="bt-grid" id="btGrid"></div>
+  <div class="card span12"><div class="card-head"><span class="card-title">Кривые банка по стратегиям</span><span class="card-note">старт 1000 ₽ · бюджетное ограничение</span></div><div class="sim-wrap" style="height:260px"><canvas id="btCanvas"></canvas></div><p class="sim-note" id="btNote">—</p></div>
+</section>
+
+<section class="tabpage" id="tab-learn">
+  <div class="sec-head"><h2 class="sec-title">Обучение <em>на каждом тираже</em></h2><span class="sec-sub">снимок → результат → обновление весов / калибровки · журнал</span></div>
+  <div class="learn-top">
+    <div class="learn-stat"><div class="k">Вес БК / Pinnacle</div><div class="v" id="lrnW">—</div></div>
+    <div class="learn-stat"><div class="k">Тиражей обучено</div><div class="v" id="lrnN">0</div></div>
+    <div class="learn-stat"><div class="k">Log-loss ансамбля</div><div class="v" id="lrnLL">—</div></div>
+    <div class="learn-stat"><div class="k">Точность 9+ (накопл.)</div><div class="v" id="lrnHit">—</div></div>
+  </div>
+  <div class="an-grid">
+    <div class="card span7"><div class="card-head"><span class="card-title">Дрейф веса БК</span><span class="card-note">онлайн-шаг, ограниченный</span></div><div class="wdrift"><canvas id="wCanvas"></canvas></div>
+      <div class="legend" style="margin-top:8px"><span><i style="background:#FFB020"></i>вес БК</span><span><i style="background:#22D3EE"></i>log-loss БК</span><span><i style="background:#F44FD0"></i>log-loss Pin</span><span><i style="background:#2FD574"></i>log-loss ансамбль</span></div></div>
+    <div class="card span5"><div class="card-head"><span class="card-title">Калибровка источников</span><span class="card-note">средний log-loss (меньше = лучше)</span></div><div id="calibBars"></div>
+      <div class="divider"></div>
+      <div class="ctl-label"><span>Зафиксировать результат текущего тиража</span></div>
+      <div class="result-grid" id="resultGrid"></div>
+      <button class="btn primary" id="btnLearn" style="width:100%">🧠 Зафиксировать и обучить</button>
+      <p class="ev-note">Если автообновление не получило результаты — введите фактические исходы 15 матчей вручную. Приложение сравнит прогноз с фактом, посчитает log-loss/Brier по каждому источнику и медленно сдвинет вес ансамбля к более точному.</p></div>
+    <div class="card span12"><div class="card-head"><span class="card-title">Журнал обучения</span><span class="card-note" id="journalNote">—</span></div><div class="journal" id="journal"></div>
+      <div class="btn-row"><button class="btn" id="btnWarm">📚 Обучить на архиве (warm-start)</button><button class="btn danger" id="btnResetLearn">Сбросить обучение</button></div></div>
+  </div>
+</section>
+
+<section class="tabpage" id="tab-saved">
+  <div class="sec-head"><h2 class="sec-title">Мои <em>купоны</em></h2><span class="sec-sub">перетаскивайте · клик по имени — переименовать · загружайте и сравнивайте</span></div>
+  <div class="saved-grid" id="savedList"></div>
+  <div class="empty" id="savedEmpty" hidden><b>Пока пусто</b>Соберите купон и нажмите «Сохранить» — он переживёт перезагрузку.</div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <p><b>ТотоЛаб</b> — независимый аналитический инструмент. Не букмекер, не принимает и не отправляет ставки, не связан с ООО «Фонбет». Тотализатор — игра случая с отрицательным матожиданием при комиссии; воспринимайте как развлечение, а не доход. Ставьте только сумму, потерю которой готовы принять. Данные №72 — реальный снимок с totobrief.com / super15.ru; учебный архив бэктеста — реконструкция по открытым агрегатам и помечен соответствующе. Обучение улучшает калибровку, не гарантирует выигрыш.</p>
+    <span class="age-big">18+</span>
+  </div>
+</footer>
+
+<div class="mobile-bar"><div class="mb-stats" id="mbStats">—</div><button class="btn primary small" id="mbGen">⚡ Собрать</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Разбор матча">
+  <div class="drawer-head"><div class="drawer-title"><div class="t" id="drawerTitle">—</div><div class="s" id="drawerSub">—</div></div>
+    <button class="icon-btn" id="drawerPrev">←</button><button class="icon-btn" id="drawerNext">→</button><button class="icon-btn" id="drawerClose">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div class="toasts" id="toasts"></div>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<noscript><div style="padding:20px;color:#FFB020">Для работы ТотоЛаб нужен включённый JavaScript.</div></noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const NF=new Intl.NumberFormat('ru-RU');
+const fmtInt=x=>NF.format(Math.round(x));
+const money=x=>fmtInt(x)+' ₽';
+const pct=(p,d=1)=>{if(p>0&&p<0.0001)return '<0,01 %';return (p*100).toFixed(d).replace('.',',')+' %';};
+const compact=x=>{const a=Math.abs(x);if(a>=1e6)return (x/1e6).toFixed(1).replace('.',',')+' млн';if(a>=1e3)return Math.round(x/1e3)+' тыс';return String(Math.round(x));};
+const norm3=a=>{const s=a[0]+a[1]+a[2]||1;return [a[0]/s,a[1]/s,a[2]/s];};
+const argmax=a=>a.indexOf(Math.max(...a));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const LBL=['1','X','2'];
+const HUES={9:'#3EA6FF',10:'#22D3EE',11:'#2FD574',12:'#A3E635',13:'#FFB020',14:'#FF6B4A',15:'#F44FD0'};
+const STRATS={fav:'Фавориты',smart:'Смарт-двойки',anti:'Анти-публика',manual:'Вручную'};
+const SHARES={9:.32,10:.18,11:.10,12:.10,13:.10,14:.10,15:.10};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function setFlash(el,t){if(el.textContent!==t){el.textContent=t;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}}
+function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
+
+const LIVE72={num:72,pool:6843742,fund:6159368,jackpot:107506953,coupons:52395,bets:127211,unique:117557,difficulty:9.384,
+  deadline:Date.UTC(2026,11,20,16,0,0),provenance:'real',
+  events:[
+   {home:'Хетафе',away:'Леванте',lg:'Испания. Примера',pool:[49.3,28.9,21.8],bk:[39,30,31],pin:[39.8,32.3,31.1]},
+   {home:'Вестерло',away:'Гент',lg:'Бельгия. Премьер-Лига',pool:[21.4,22.7,55.9],bk:[32,26,42],pin:[33.7,27.9,42.2]},
+   {home:'Санта-Клара',away:'Витория Гимарайнш',lg:'Португалия. Премьер-Лига',pool:[41.6,30.6,27.8],bk:[37,30,33],pin:[38.9,31.3,33.4]},
+   {home:'Флери 91',away:'Конкарно',lg:'Франция. Кубок',pool:[38.7,28.6,32.7],bk:[38,28,34],pin:[39.7,31.5,40]},
+   {home:'Понтеведра',away:'Мирандес',lg:'Испания. RFEF 1',pool:[26,31.1,42.9],bk:[35,29,36],pin:[38,31.6,38.8]},
+   {home:'Мерида',away:'Эстремадура',lg:'Испания. RFEF 1',pool:[42.7,28.8,28.6],bk:[37,28,35],pin:[39.5,31,38]},
+   {home:'Марино Луанко',away:'Ароса',lg:'Испания. RFEF 1',pool:[38,34,28],bk:[39,30,31],pin:[40.8,33.1,34.6]},
+   {home:'Логроньес СД',away:'Туделано',lg:'Испания. RFEF 2',pool:[38.2,31.3,30.5],bk:[37,29,34],pin:[40,31.9,36.6]},
+   {home:'Валенсия 2',away:'Интерсити',lg:'Испания. RFEF 3',pool:[45.9,25.3,28.8],bk:[41,28,31],pin:[43.9,30.9,33.7]},
+   {home:'Бадахос',away:'КД Эстепона',lg:'Испания. RFEF 4',pool:[37.5,28.9,33.6],bk:[39,28,33],pin:[39.8,31.5,37]},
+   {home:'Реал Авила',away:'Талавера',lg:'Испания. RFEF 5',pool:[50.9,21.8,27.2],bk:[39,29,32],pin:[43.5,31.6,33.4]},
+   {home:'Химнастика Сеговиана',away:'Нумансия',lg:'Испания. RFEF 5',pool:[19.7,26.6,53.7],bk:[30,31,39],pin:[32.6,33.7,42.2]},
+   {home:'Лекко',away:'Ренате',lg:'Италия. Серия C A',pool:[52.7,24.9,22.4],bk:[41,28,31],pin:[43.1,30.3,33.8]},
+   {home:'Хассания Агадир',away:'КОДМ Мекнес',lg:'Марокко. Высшая лига',pool:[27.5,33.3,39.2],bk:[35,30,35],pin:[36.4,32.7,39.5]},
+   {home:'Ренессанс Земамра',away:'Кавкаб Марракеш',lg:'Марокко. Высшая лига',pool:[36.5,28.3,35.2],bk:[38,33,29],pin:[39.5,34.1,35]}
+  ]};
+
+const REAL71=[
+ ['Милан','Комо','Италия. Серия А',[37,27,36],[49.10,25.56,25.34]],
+ ['Алверка','Жил Висенте','Португалия',[39,30,31],[31.91,30.76,37.33]],
+ ['Фортуна Ситтард','Спарта Роттердам','Нидерланды',[35,27,38],[40.99,25.07,33.95]],
+ ['Серкль Брюгге','Зюлте-Варегем','Бельгия',[40,27,33],[49.70,23.94,26.37]],
+ ['Шарлеруа','Генк','Бельгия',[42,26,32],[51.39,23.87,24.74]],
+ ['Ломмель Юнайтед','Ла-Лувьер','Бельгия',[37,28,35],[46.73,25.25,28.01]],
+ ['Анортосис','Аполлон Лимасол','Кипр',[31,28,41],[22.49,25.71,51.80]],
+ ['Бургос КФ','Жирона','Испания. Сегунда',[32,30,38],[29.91,30.44,39.64]],
+ ['Ирони Тиверия','Кирьят-Шмона','Израиль',[32,29,39],[31.45,31.20,37.34]],
+ ['Иттихад Танжер','Унион Туарга','Марокко',[38,32,30],[44.13,30.92,24.96]],
+ ['Тамуорт','Хартлпул','Англия. Нац. лига',[34,26,40],[31.09,28.84,40.07]],
+ ['Герника','Компостела','Испания. RFEF 1',[38,31,31],[34.53,29.54,35.94]],
+ ['Вадо','Пинето','Италия. Серия C B',[33,31,36],[24.75,29.34,45.91]],
+ ['Кампобассо','Реджана','Италия. Серия C B',[36,29,35],[23.39,28.17,48.44]],
+ ['Аудаче Чериньола','Бари','Италия. Серия C C',[37,28,35],[35.58,32.00,32.42]]
+];
+const ARCH_SPECS=[
+ {num:71,counts:[4,6,5],pool:1571371,jackpot:107506954,real:true},
+ {num:70,counts:[6,3,5],pool:1420000,jackpot:104000000},
+ {num:69,counts:[6,6,3],pool:1380000,jackpot:101000000},
+ {num:68,counts:[2,2,10],pool:1510000,jackpot:98000000},
+ {num:26,counts:[5,4,6],pool:1290000,jackpot:96000000},
+ {num:10,counts:[4,5,6],pool:1240000,jackpot:93000000},
+ {num:64,counts:[8,2,5],pool:1460000,jackpot:90000000},
+ {num:17,counts:[3,5,7],pool:1310000,jackpot:88000000},
+ {num:29,counts:[4,3,7],pool:1350000,jackpot:86000000},
+ {num:27,counts:[4,5,6],pool:1280000,jackpot:84000000},
+ {num:28,counts:[8,3,4],pool:1400000,jackpot:82000000}
+];
+function buildArchive(){
+  return ARCH_SPECS.map(sp=>{
+    const rng=mulberry32(sp.num*7919+13);
+    let outs=[];for(let o=0;o<3;o++)for(let k=0;k<sp.counts[o];k++)outs.push(o);
+    for(let i=outs.length-1;i>0;i--){const j=(rng()*(i+1))|0;[outs[i],outs[j]]=[outs[j],outs[i]];}
+    const events=[];
+    for(let i=0;i<15;i++){
+      let bk,pool,home,away,lg;
+      if(sp.real&&REAL71[i]){[home,away,lg,bk,pool]=REAL71[i];bk=bk.slice();pool=pool.slice();}
+      else{
+        const f=0.34+rng()*0.24, fav=(rng()*3)|0;
+        bk=[0,0,0];bk[fav]=f*100;const rest=(1-f)*100;const a=rest*(0.35+rng()*0.3);bk[(fav+1)%3]=a;bk[(fav+2)%3]=rest-a;
+        pool=bk.map((v,o)=>v*(0.8+rng()*0.5)+(o===fav?rng()*8:0));
+        home='Событие '+(i+1);away='';lg='учебный архив';
+      }
+      const pin=norm3(bk.map(v=>Math.pow(v/100,1.25))).map(v=>v*100);
+      events.push({home,away,lg,pool:norm3(pool).map(v=>v*100),bk:bk.slice(),pin,outcome:outs[i]});
+    }
+    return {num:sp.num,pool:sp.pool,fund:Math.round(sp.pool*0.9),jackpot:sp.jackpot,provenance:sp.real?'real-probs':'recon',events};
+  });
+}
+
+const DEF={strategy:'smart',wB:50,temp:100,rake:10,doubles:3,col:50,bank:1000,showSrc:true};
+const LS='toto-lab-v2';
+const state={live:clone(LIVE72),picks:[],settings:{...DEF},saved:[],ui:{tab:'draw',search:'',league:'all',sort:'time',selected:new Set(),drawer:null},
+  cache:[],A:null,sim:null,archive:buildArchive(),learn:{journal:[],calib:{bk:[],pin:[],pool:[],blend:[]}},bt:null,manualResult:new Array(15).fill(-1),sync:{ts:Date.now(),status:'snapshot'}};
+function loadPersist(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(!d)return;
+  if(d.settings)state.settings={...DEF,...d.settings};
+  if(Array.isArray(d.saved))state.saved=d.saved.filter(s=>s&&Array.isArray(s.picks)&&s.picks.length===15);
+  if(d.learn)state.learn=d.learn;
+  if(d.live&&Array.isArray(d.live.events)&&d.live.events.length===15)state.live=d.live;
+  if(Array.isArray(d.picks)&&d.picks.length===15)state.picks=d.picks;
+  if(d.sync)state.sync=d.sync;
+}catch(e){}}
+const persist=debounce(()=>{try{localStorage.setItem(LS,JSON.stringify({settings:state.settings,saved:state.saved,learn:state.learn,live:state.live,picks:state.picks,sync:state.sync}));}catch(e){}},350);
+
+function computeModel(){
+  const s=state.settings,wB=s.wB/100,wP=1-wB,T=s.temp/100;
+  state.cache=state.live.events.map(m=>{
+    const bk=norm3(m.bk),pin=norm3(m.pin),pool=norm3(m.pool);
+    let fin=norm3([0,1,2].map(o=>wB*bk[o]+wP*pin[o]));
+    fin=norm3(fin.map(p=>Math.pow(Math.max(p,1e-6),1/T)));
+    const value=fin.map((p,o)=>p/Math.max(pool[o],0.01));
+    const top=Math.max(...fin);
+    const skewB=Math.max(...[0,1,2].map(o=>Math.abs(pool[o]-bk[o])))*100;
+    const skewP=Math.max(...[0,1,2].map(o=>Math.abs(pool[o]-pin[o])))*100;
+    return {bk,pin,pool,fin,value,top,risk:1-top,bestValue:Math.max(...value),skew:Math.max(skewB,skewP),consensus:argmax(bk)===argmax(pin)};
+  });
+}
+function applyStrategy(){
+  const st=state.settings.strategy;if(st==='manual')return;
+  const picks=state.cache.map(c=>{const p=[0,0,0];if(st==='anti')p[argmax(c.value)]=1;else p[argmax(c.fin)]=1;return p;});
+  if(st==='smart'){
+    const maxD=Math.floor(Math.log2(Math.max(1,Math.floor(state.settings.bank/state.settings.col))));
+    const k=Math.min(state.settings.doubles,maxD);
+    state.cache.map((c,i)=>[c.risk,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).forEach(([,i])=>{
+      const fin=state.cache[i].fin,best=argmax(fin);
+      const second=fin.map((p,o)=>o===best?-1:p).indexOf(Math.max(...fin.map((p,o)=>o===best?-1:p)));
+      picks[i][second]=1;});
+  }
+  state.picks=picks;
+}
+function hitsDist(hs){let d=new Array(16).fill(0);d[0]=1;let n=0;for(const h of hs){const nd=new Array(16).fill(0);for(let k=0;k<=n;k++){nd[k]+=d[k]*(1-h);nd[k+1]+=d[k]*h;}d=nd;n++;}return d;}
+function computeAnalytics(){
+  const s=state.settings,counts=state.picks.map(p=>p[0]+p[1]+p[2]);
+  const complete=counts.every(c=>c>0),filled=counts.filter(c=>c>0).length;
+  const combos=complete?counts.reduce((a,c)=>a*c,1):0,cost=combos*s.col;
+  const hs=state.cache.map((c,i)=>state.picks[i].reduce((a,v,o)=>a+v*c.fin[o],0));
+  const dist=hitsDist(hs);
+  const crowdH=state.cache.map((c,i)=>c.fin.reduce((a,p,o)=>a+p*c.pool[o],0));
+  const crowdDist=hitsDist(crowdH);
+  const players=state.live.pool/s.col,fund=state.live.pool*(1-s.rake/100);
+  const payouts={},winners={};
+  for(let k=9;k<=15;k++){winners[k]=players*crowdDist[k];payouts[k]=(fund*SHARES[k]+(k===15?state.live.jackpot:0))/(winners[k]+1);}
+  let p9=0,p12=0,gross=0;for(let k=9;k<=15;k++){p9+=dist[k];gross+=dist[k]*payouts[k];if(k>=12)p12+=dist[k];}
+  const exp=hs.reduce((a,h)=>a+h,0),sd=Math.sqrt(hs.reduce((a,h)=>a+h*(1-h),0));
+  state.A={complete,filled,combos,cost,dist,payouts,winners,p9,p12,p15:dist[15],exp,sd,ev:complete?gross-cost:null,gross};
+}
+function runSim(){
+  const A=state.A,s=state.settings,ok=A.complete&&A.cost>0&&s.bank>0&&A.cost<=s.bank;
+  if(!ok){state.sim=null;drawSim();return;}
+  const hs=state.cache.map((c,i)=>state.picks[i].reduce((a,v,o)=>a+v*c.fin[o],0));
+  const pay=new Array(16).fill(0);for(let k=9;k<=15;k++)pay[k]=A.payouts[k];
+  const P=240,T=120,paths=[];let busts=0,profit=0;
+  for(let p=0;p<P;p++){let bank=s.bank,bust=false;const path=[bank];
+    for(let t=0;t<T;t++){if(!bust&&bank>=A.cost){let hits=0;for(let i=0;i<15;i++)if(Math.random()<hs[i])hits++;bank+=pay[hits]-A.cost;if(bank<A.cost){bust=true;busts++;}}path.push(bank);}
+    if(bank>s.bank)profit++;paths.push(path);}
+  const p10=[],p50=[],p90=[];
+  for(let t=0;t<=T;t++){const col=paths.map(p=>p[t]).sort((a,b)=>a-b);p10.push(col[(P*0.1)|0]);p50.push(col[(P*0.5)|0]);p90.push(col[Math.min(P-1,(P*0.9)|0)]);}
+  state.sim={p10,p50,p90,start:s.bank,profitP:profit/P,bustP:busts/P,medEnd:p50[T],T};
+  drawSim();
+  $('simNote').innerHTML='Медиана через 120 тиражей: <b>'+money(state.sim.medEnd)+'</b> · шанс в плюс: <b>'+pct(state.sim.profitP,0)+'</b> · риск нехватки банка: <b>'+pct(state.sim.bustP,0)+'</b>.';
+}
+const scheduleSim=debounce(runSim,220);
+
+function logloss(probs,outcome){return -Math.log(Math.max(probs[outcome],1e-6));}
+function learnOnDraw(draw,provenance){
+  const s=state.settings,wB=s.wB/100;
+  let llBk=0,llPin=0,llPool=0,llBlend=0,hitsBlend=0,hitsBk=0,hitsPool=0;
+  const grad=[];
+  draw.events.forEach(ev=>{
+    const bk=norm3(ev.bk),pin=norm3(ev.pin),pool=norm3(ev.pool);
+    const blend=norm3([0,1,2].map(o=>wB*bk[o]+(1-wB)*pin[o]));
+    const o=ev.outcome;
+    llBk+=logloss(bk,o);llPin+=logloss(pin,o);llPool+=logloss(pool,o);llBlend+=logloss(blend,o);
+    if(argmax(blend)===o)hitsBlend++;if(argmax(bk)===o)hitsBk++;if(argmax(pool)===o)hitsPool++;
+    grad.push((bk[o]-pin[o])/Math.max(blend[o],1e-6));
+  });
+  const n=draw.events.length;llBk/=n;llPin/=n;llPool/=n;llBlend/=n;
+  const g=grad.reduce((a,b)=>a+b,0)/n;
+  const wBefore=s.wB;
+  const wAfter=clamp(wB-0.06*(-g),0.05,0.95)*100;
+  state.settings.wB=Math.round(wAfter);
+  const L=state.learn;
+  L.calib.bk.push(llBk);L.calib.pin.push(llPin);L.calib.pool.push(llPool);L.calib.blend.push(llBlend);
+  L.journal.unshift({num:draw.num,ts:Date.now(),prov:provenance,llBk,llPin,llPool,llBlend,wBefore,wAfter:state.settings.wB,hitsBlend,hitsBk,hitsPool});
+  if(L.journal.length>200)L.journal.length=200;
+  syncControls();update();renderLearn();
+  return {llBlend,hitsBlend,wBefore,wAfter:state.settings.wB};
+}
+function warmStart(){
+  const snap=clone(state.settings);
+  state.archive.slice().reverse().forEach(d=>learnOnDraw(d,d.provenance==='real-probs'?'real-probs':'recon'));
+  toast('Warm-start: обучение на '+state.archive.length+' архивных тиражах (реконструкция помечена)','success',()=>{state.settings=snap;state.learn={journal:[],calib:{bk:[],pin:[],pool:[],blend:[]}};syncControls();update();renderLearn();});
+}
+
+function strategyPicks(draw,strategy,wB){
+  const cache=draw.events.map(ev=>{const bk=norm3(ev.bk),pin=norm3(ev.pin),pool=norm3(ev.pool);
+    const fin=norm3([0,1,2].map(o=>wB*bk[o]+(1-wB)*pin[o]));return {fin,pool,bk,value:fin.map((p,o)=>p/Math.max(pool[o],.01)),risk:1-Math.max(...fin)};});
+  const picks=cache.map(c=>{const p=[0,0,0];if(strategy==='anti')p[argmax(c.value)]=1;else if(strategy==='poolfav')p[argmax(c.pool)]=1;else if(strategy==='bkfav')p[argmax(c.bk)]=1;else p[argmax(c.fin)]=1;return p;});
+  if(strategy==='smart'){const maxD=Math.floor(Math.log2(Math.max(1,Math.floor(state.settings.bank/state.settings.col))));const k=Math.min(state.settings.doubles,maxD);
+    cache.map((c,i)=>[c.risk,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).forEach(([,i])=>{const fin=cache[i].fin,best=argmax(fin);const second=fin.map((p,o)=>o===best?-1:p).indexOf(Math.max(...fin.map((p,o)=>o===best?-1:p)));picks[i][second]=1;});}
+  return picks;
+}
+function runBacktest(){
+  const s=state.settings,wB=s.wB/100;
+  const strategies=['fav','smart','anti','bkfav','poolfav'];
+  const names={fav:'Фавориты (ансамбль)',smart:'Смарт-двойки',anti:'Анти-публика',bkfav:'Фавориты БК',poolfav:'Фавориты пула'};
+  const colors={fav:'#FF3B52',smart:'#FFB020',anti:'#F44FD0',bkfav:'#3EA6FF',poolfav:'#22D3EE'};
+  const results=strategies.map(st=>{
+    let bank=s.bank,roiSum=0,hit9=0,hit12=0,hit15=0,bust=0,maxDD=0,peak=s.bank;const path=[bank];
+    state.archive.forEach(d=>{
+      const picks=strategyPicks(d,st,wB);
+      const counts=picks.map(p=>p[0]+p[1]+p[2]);
+      let combos=counts.reduce((a,c)=>a*Math.max(1,c),1);
+      const maxCols=Math.floor(s.bank/s.col);
+      if(combos>maxCols){combos=maxCols;}
+      const cost=combos*s.col;
+      if(bank<cost){bust++;path.push(bank);return;}
+      const hs=picks.map((p,i)=>p.reduce((a,v,o)=>a+v*(d.events[i].outcome===o?1:0),0));
+      const best=Math.max(...hs);
+      const fund=d.pool*(1-s.rake/100);
+      const crowdH=d.events.map(ev=>{const fin=norm3(ev.bk);return fin.reduce((a,p,o)=>a+p*norm3(ev.pool)[o],0);});
+      const cd=hitsDist(crowdH);const players=d.pool/s.col;
+      let payout=0;
+      if(best>=9){const winners=players*cd[best];payout=(fund*SHARES[best]+(best===15?d.jackpot:0))/(winners+1);}
+      bank+=payout-cost;roiSum+=(payout-cost)/cost;
+      if(best>=9)hit9++;if(best>=12)hit12++;if(best===15)hit15++;
+      peak=Math.max(peak,bank);maxDD=Math.max(maxDD,(peak-bank)/peak);
+      path.push(bank);
+    });
+    const n=state.archive.length;
+    return {st,name:names[st],color:colors[st],bank,roi:roiSum/n,hit9:hit9/n,hit12:hit12/n,hit15:hit15/n,bust:bust/n,maxDD,path};
+  });
+  state.bt={results,n:state.archive.length};
+  renderBacktest();drawBacktest();
+   }
+function renderBacktest(){
+  if(!state.bt)return;
+  const best=state.bt.results.reduce((a,b)=>b.bank>a.bank?b:a);
+  $('btInfo').textContent=state.bt.n+' тиражей · банк '+money(state.settings.bank)+' · колонка '+state.settings.col+' ₽';
+  $('btGrid').innerHTML=state.bt.results.map(r=>{
+    const isBest=r===best;
+    return '<div class="bt-card'+(isBest?' best':'')+'"><div class="bt-name"><span style="color:'+r.color+'">●</span>'+r.name+(isBest?'<span class="tag">лучший банк</span>':'')+'</div>'+
+      '<div class="bt-kv"><span>Итоговый банк</span><b class="'+(r.bank>=state.settings.bank?'pos':'neg')+'">'+money(r.bank)+'</b></div>'+
+      '<div class="bt-kv"><span>Средний ROI</span><b class="'+(r.roi>=0?'pos':'neg')+'">'+(r.roi>=0?'+':'−')+pct(Math.abs(r.roi),0)+'</b></div>'+
+      '<div class="bt-kv"><span>Частота 9+</span><b>'+pct(r.hit9,0)+'</b></div>'+
+      '<div class="bt-kv"><span>12+ / 15</span><b>'+pct(r.hit12,0)+' / '+pct(r.hit15,1)+'</b></div>'+
+      '<div class="bt-kv"><span>Макс. просадка</span><b>'+pct(r.maxDD,0)+'</b></div>'+
+      '<div class="bt-kv"><span>Риск нехватки</span><b>'+pct(r.bust,0)+'</b></div>'+
+      '<div class="bt-bar"><i style="width:'+clamp(r.hit9*100,2,100)+'%;background:'+r.color+'"></i></div></div>';
+  }).join('');
+  const verdict=best.roi>=0?'На этом архиве лучшая стратегия формально в плюсе — но архив мал и частично реконструирован; не экстраполируйте на реальные деньги.':'Все стратегии на этом архиве в минусе — это ожидаемо при комиссии. Обучение и вэлью могут улучшить калибровку, но не отменяют минус тотализатора.';
+  $('btNote').innerHTML='<b>Вердикт:</b> '+verdict+' Архив: реальные вероятности №71 + реконструкция по агрегатам Super15; реальные завершённые тиражи добавляются автообновлением.';
+}
+function drawBacktest(){
+  const cv=$('btCanvas'),wrap=cv.parentElement,dpr=Math.min(devicePixelRatio||1,2),w=wrap.clientWidth,h=wrap.clientHeight;
+  if(!w)return;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  if(!state.bt){ctx.fillStyle='#6E7890';ctx.textAlign='center';ctx.font='12px JetBrains Mono';ctx.fillText('Нажмите «Прогнать бэктест»',w/2,h/2);return;}
+  const L=52,R=14,T=12,B=22,iw=w-L-R,ih=h-T-B;
+  let lo=Infinity,hi=-Infinity;state.bt.results.forEach(r=>r.path.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v);}));
+  const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+  const X=t=>L+(t/(state.bt.n))*iw,Y=v=>T+ih-((v-lo)/(hi-lo))*ih;
+  ctx.strokeStyle='#27304385';ctx.fillStyle='#6E7890';ctx.font='10px JetBrains Mono';ctx.textAlign='right';
+  for(let g=0;g<=3;g++){const v=lo+(hi-lo)*g/3,y=Y(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText(compact(v),L-5,y+3);}
+  ctx.textAlign='center';for(let t=0;t<=state.bt.n;t+=Math.max(1,Math.round(state.bt.n/5)))ctx.fillText(String(t),X(t),h-6);
+  state.bt.results.forEach(r=>{ctx.beginPath();ctx.strokeStyle=r.color;ctx.lineWidth=r.st==='smart'?2.4:1.6;r.path.forEach((v,t)=>t?ctx.lineTo(X(t),Y(v)):ctx.moveTo(X(0),Y(v)));ctx.stroke();});
+  ctx.setLineDash([2,4]);ctx.strokeStyle='#8A93A8';ctx.beginPath();ctx.moveTo(L,Y(state.settings.bank));ctx.lineTo(w-R,Y(state.settings.bank));ctx.stroke();ctx.setLineDash([]);
+}
+let raf=false;
+function update(force=false){
+  computeModel();
+  if(force||state.settings.strategy!=='manual')applyStrategy();
+  computeAnalytics();
+  if(raf)return;raf=true;
+  requestAnimationFrame(()=>{raf=false;renderMatches();renderTicket();renderAnalytics();renderCoupon();updateBulk();if(state.ui.drawer!==null)renderDrawer();scheduleSim();persist();});
+}
+function visibleIdx(){
+  let idx=state.live.events.map((m,i)=>i);
+  const q=state.ui.search.trim().toLowerCase();
+  if(q)idx=idx.filter(i=>{const m=state.live.events[i];return (m.home+' '+m.away+' '+m.lg).toLowerCase().includes(q);});
+  if(state.ui.league!=='all')idx=idx.filter(i=>state.live.events[i].lg===state.ui.league);
+  const c=state.cache;
+  if(state.ui.sort==='conf')idx.sort((a,b)=>c[b].top-c[a].top);
+  else if(state.ui.sort==='risk')idx.sort((a,b)=>c[b].risk-c[a].risk);
+  else if(state.ui.sort==='value')idx.sort((a,b)=>c[b].bestValue-c[a].bestValue);
+  else if(state.ui.sort==='skew')idx.sort((a,b)=>c[b].skew-c[a].skew);
+  return idx;
+}
+function renderMatches(){
+  const idx=visibleIdx();
+  $('matchCount').textContent='показано '+idx.length+' / 15';
+  $('emptyMatches').hidden=idx.length>0;
+  const showSrc=state.settings.showSrc;
+  $('matchList').innerHTML=idx.map(i=>{
+    const m=state.live.events[i],c=state.cache[i],p=state.picks[i];
+    const conf=c.top>=.5?'conf-hi':c.top>=.42?'conf-mid':'conf-lo';
+    const badges=[c.consensus?'<span class="badge ok">БК≈Pin</span>':'<span class="badge warn">БК≠Pin</span>'];
+    if(c.bestValue>=1.18)badges.push('<span class="badge value">вэлью ×'+c.bestValue.toFixed(2).replace('.',',')+'</span>');
+    if(c.skew>=8)badges.push('<span class="badge skew">перекос '+c.skew.toFixed(0)+'п.п.</span>');
+    if(c.top<.44)badges.push('<span class="badge warn">риск</span>');
+    let src='';
+    if(showSrc){
+      const row=(lab,cls,arr)=>{const mx=argmax(arr);return '<span class="lab '+cls+'">'+lab+'</span>'+[0,1,2].map(o=>'<span class="cell'+(o===mx?' hot':'')+'">'+arr[o].toFixed(1)+'</span>').join('');};
+      src='<div class="src-rows"><span class="h"></span><span class="h" style="text-align:right">1</span><span class="h" style="text-align:right">X</span><span class="h" style="text-align:right">2</span>'+
+        row('Пул','pool',m.pool)+row('БК','bk',m.bk)+row('Pin','pin',m.pin)+'</div>';
+    }
+    const picks=[0,1,2].map(o=>{
+      const on=p[o]?' on':'';const val=c.value[o]>=1.18?'<span class="pk-val">▲'+c.value[o].toFixed(2).replace('.',',')+'</span>':'';
+      return '<button class="pick-btn'+on+'" data-pick="'+i+','+o+'" aria-pressed="'+(p[o]?1:0)+'">'+val+'<div class="pk-top"><span class="pk-label">'+LBL[o]+'</span><span class="pk-prob">'+pct(c.fin[o],0)+'</span></div></button>';
+    }).join('');
+    return '<article class="mrow '+conf+'"><div class="mrow-top"><label class="check"><input type="checkbox" data-check="'+i+'"'+(state.ui.selected.has(i)?' checked':'')+'><span></span></label>'+
+      '<div class="m-teams"><div class="m-names">'+esc(m.home)+(m.away?'<span class="vs">—</span>'+esc(m.away):'')+'</div><div class="m-sub"><span class="lg">'+esc(m.lg)+'</span><span>#'+(i+1)+'</span></div></div>'+
+      '<div class="m-badges">'+badges.join('')+'</div><button class="info-btn" data-info="'+i+'">Разбор →</button></div>'+src+'<div class="m-picks">'+picks+'</div></article>';
+  }).join('');
+}
+function renderTicket(){
+  const A=state.A,s=state.settings;
+  $('ticketStrategy').textContent=STRATS[s.strategy];
+  $('dots').innerHTML=state.picks.map((p,i)=>{const n=p[0]+p[1]+p[2];return '<span class="dot s'+n+'" title="'+esc(state.live.events[i].home)+'">'+(n||'·')+'</span>';}).join('');
+  const warn=$('ticketWarn');
+  if(!A.complete){warn.hidden=false;warn.className='warn-box warn';warn.textContent='Купон неполный: '+A.filled+' из 15. Заполните все события или нажмите «Собрать».';}
+  else if(A.cost>s.bank){warn.hidden=false;warn.className='warn-box danger';warn.textContent='Стоимость '+money(A.cost)+' превышает банк '+money(s.bank)+'. Уменьшите двойки (максимум '+Math.floor(Math.log2(Math.max(1,Math.floor(s.bank/s.col))))+' при этом банке).';}
+  else warn.hidden=true;
+  setFlash($('statCombos'),A.complete?fmtInt(A.combos):'—');
+  setFlash($('statCost'),A.complete?money(A.cost):'—');
+  setFlash($('statP9'),pct(A.p9,1));
+  $('statP12').textContent=pct(A.p12,2);
+  $('statP15').textContent=A.p15>1e-9?('1 : '+fmtInt(1/A.p15)):'≈ 0';
+  $('statExp').textContent=A.exp.toFixed(1).replace('.',',')+' ± '+A.sd.toFixed(1).replace('.',',');
+  const evEl=$('evVal'),roiEl=$('evRoi');
+  if(A.ev===null){evEl.textContent='—';evEl.style.color='var(--tx3)';roiEl.textContent='';}
+  else{setFlash(evEl,(A.ev>=0?'+':'−')+compact(Math.abs(A.ev))+' ₽');evEl.style.color=A.ev>=0?'var(--green)':'var(--red2)';
+    const roi=A.ev/A.cost;roiEl.textContent='ROI '+(roi>=0?'+':'−')+pct(Math.abs(roi),0);roiEl.style.color=roi>=0?'var(--green)':'var(--red2)';roiEl.style.background=roi>=0?'#2FD57414':'#E8112D14';roiEl.style.border='1px solid '+(roi>=0?'#2FD57444':'#E8112D44');}
+  const adv=$('advice');
+  if(!A.complete)adv.innerHTML='Заполните купон для оценки риска.';
+  else if(s.bank<=0)adv.innerHTML='<span class="wrn">Укажите банк.</span>';
+  else if(A.cost>s.bank)adv.innerHTML='<span class="neg">Ставка больше банка.</span> Максимум колонок: '+Math.floor(s.bank/s.col)+'.';
+  else{const share=A.cost/s.bank;
+    if(A.ev>0)adv.innerHTML='<span class="pos">Формальный перевес '+pct(A.ev/A.cost,0)+'.</span> Неустойчив. Дисциплина: ≤2% банка ('+money(s.bank*.02)+').';
+    else adv.innerHTML='<span class="neg">EV отрицательное ('+pct(A.ev/A.cost,0)+').</span> При комиссии '+s.rake+'% это ожидаемо. Комфортный риск ≤1% банка (<b>'+money(s.bank*.01)+'</b>)'+(share>.01?' — купон за '+pct(share,1)+' банка дорог.':' или пропуск.');}
+  $('btnSave').disabled=!A.complete||A.cost>s.bank;
+  $('mbStats').innerHTML='<b>'+(A.complete?fmtInt(A.combos):'0')+'</b> комб · <b>'+(A.complete?compact(A.cost):'—')+' ₽</b> · 9+: <b>'+pct(A.p9,0)+'</b>';
+}
+function renderAnalytics(){
+  const A=state.A;
+  const maxP=Math.max(...[9,10,11,12,13,14,15].map(k=>A.dist[k]),1e-9);
+  const W=640,H=250,L=44,R=10,Tp=30,B=44,iw=W-L-R,ih=H-Tp-B,bw=54,gap=(iw-7*bw)/6;
+  let bars='',grid='';
+  for(let g=0;g<=3;g++){const v=maxP*1.12*g/3,y=Tp+ih-(v/(maxP*1.12))*ih;grid+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#27304385"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#6E7890" font-family="JetBrains Mono">'+(v*100).toFixed(v<.01?2:1).replace('.',',')+'%</text>';}
+  [9,10,11,12,13,14,15].forEach((k,j)=>{const p=A.dist[k],h=Math.max(2,(p/(maxP*1.12))*ih),x=L+j*(bw+gap),y=Tp+ih-h;
+    bars+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="6" fill="'+HUES[k]+'" opacity=".92"><title>'+k+' из 15: '+pct(p,3)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(y-7)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+HUES[k]+'" font-family="JetBrains Mono">'+pct(p,p<.01?2:1)+'</text><text x="'+(x+bw/2)+'" y="'+(Tp+ih+16)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#F2F5FA" font-family="Russo One">'+k+'</text><text x="'+(x+bw/2)+'" y="'+(Tp+ih+31)+'" text-anchor="middle" font-size="9" fill="#6E7890" font-family="JetBrains Mono">≈'+compact(A.payouts[k])+'₽</text>';});
+  $('distChart').innerHTML='<svg class="dist-svg" viewBox="0 0 '+W+' '+H+'" role="img">'+grid+bars+'</svg>';
+  $('distMiss').textContent='мимо приза (≤8): '+pct(1-A.p9,1);
+  $('distExp').textContent='В среднем угаданных: '+A.exp.toFixed(1).replace('.',',')+' из 15 · σ='+A.sd.toFixed(2).replace('.',',');
+  const evB=$('evBig'),evR=$('evBigRoi');
+  if(A.ev===null){evB.textContent='—';evB.className='ev-big';evR.textContent='купон неполный';evR.className='ev-roi neg';}
+  else{setFlash(evB,(A.ev>=0?'+':'−')+compact(Math.abs(A.ev))+' ₽');evB.className='ev-big '+(A.ev>=0?'pos':'neg');const roi=A.ev/A.cost;evR.textContent='ROI '+(roi>=0?'+':'−')+pct(Math.abs(roi),1);evR.className='ev-roi '+(roi>=0?'pos':'neg');}
+  $('evCost').textContent=A.complete?money(A.cost)+' ('+fmtInt(A.combos)+' кол.)':'—';
+  $('evAny').textContent=pct(A.p9,1);
+  $('evBankPct').textContent=(A.complete&&state.settings.bank>0)?pct(A.cost/state.settings.bank,1):'—';
+  $('evNote').textContent='Фонд = пул × (1 − '+state.settings.rake+'%). Разбивка Супер15: 9=32%, 10=18%, 11–14=по 10%, 15=10%+джекпот. Выплаты — оценка по популярности; EV консервативный. Отрицательный EV — норма.';
+  let rows='',psum=0;
+  for(let k=9;k<=15;k++){psum+=A.dist[k];rows+='<tr><td><span class="cat-dot" style="background:'+HUES[k]+'"></span>'+k+' из 15'+(k===15?' 🏆':'')+'</td><td>'+pct(A.dist[k],A.dist[k]<.01?3:2)+'</td><td>'+fmtInt(A.winners[k])+'</td><td>'+money(A.payouts[k])+'</td><td>'+money(A.dist[k]*A.payouts[k])+'</td></tr>';}
+  $('catBody').innerHTML=rows;$('catPsum').textContent=pct(psum,1);$('catEv').textContent=money(A.gross);
+}
+function renderCoupon(){
+  const A=state.A;
+  $('couponNote').textContent=A.complete?fmtInt(A.combos)+' комб · '+money(A.cost):'неполный';
+  $('couponList').innerHTML=state.live.events.map((m,i)=>{
+    const c=state.cache[i],p=state.picks[i];const sel=p.map((v,o)=>v?LBL[o]:null).filter(Boolean).join('/')||'—';
+    return '<div class="bt-kv" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span>#'+(i+1)+' '+esc(m.home)+(m.away?' — '+esc(m.away):'')+'</span><b style="color:var(--red2)">'+sel+'</b> <b style="color:var(--cyan)">'+pct(c.fin[argmax(c.fin)],0)+'</b></div>';
+  }).join('');
+  const skews=state.cache.map((c,i)=>({i,skew:c.skew,m:state.live.events[i],c})).sort((a,b)=>b.skew-a.skew).slice(0,6);
+  $('skewList').innerHTML=skews.map(s=>{
+    const o=argmax(s.c.pool.map((p,o)=>Math.abs(p-s.c.bk[o])));
+    const dir=s.c.pool[o]>s.c.bk[o]?'+':'−';
+    return '<div class="bt-kv" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span>#'+(s.i+1)+' '+esc(s.m.home)+'</span><b style="color:var(--cyan)">'+dir+Math.abs(s.c.pool[o]-s.c.bk[o]).toFixed(1)+' п.п. ('+LBL[o]+')</b></div>';
+  }).join('');
+}
+function renderLearn(){
+  const L=state.learn,s=state.settings;
+  $('lrnW').innerHTML=s.wB+' / '+(100-s.wB)+' <small>БК/Pin</small>';
+  $('lrnN').textContent=L.journal.length;
+  $('learnCnt').textContent=L.journal.length?('· '+L.journal.length):'';
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const ll=avg(L.calib.blend);$('lrnLL').textContent=ll!==null?ll.toFixed(3):'—';
+  const hit=L.journal.length?L.journal.reduce((a,j)=>a+j.hitsBlend,0)/(L.journal.length*15):null;
+  $('lrnHit').textContent=hit!==null?pct(hit,0):'—';
+  const cal=[['БК',avg(L.calib.bk),'#22D3EE'],['Pinnacle',avg(L.calib.pin),'#F44FD0'],['Пул',avg(L.calib.pool),'#FFB020'],['Ансамбль',avg(L.calib.blend),'#2FD574']];
+  const mx=Math.max(...cal.map(c=>c[1]||0),1);
+  $('calibBars').innerHTML=cal.map(c=>'<div class="bar-row"><span class="bar-label">'+c[0]+'</span><div class="bar-track"><div class="seg" style="width:'+((c[1]||0)/mx*100)+'%;background:'+c[2]+';color:#0D0F14">'+(c[1]!==null?c[1].toFixed(3):'')+'</div></div></div>').join('');
+  $('journalNote').textContent=L.journal.length+' записей';
+  $('journal').innerHTML=L.journal.length?L.journal.map(j=>{
+    const provCls=j.prov==='manual'?'manual':(j.prov==='recon'?'recon':'real');
+    const provTxt=j.prov==='manual'?'вручную':(j.prov==='recon'?'реконструкция':'реальный');
+    const win=j.llBk<j.llPin?'БК':(j.llPin<j.llBk?'Pin':'=');
+    return '<div class="j-row"><div class="top"><span class="num">Тираж №'+j.num+'</span><span class="prov '+provCls+'">'+provTxt+'</span><span style="color:var(--tx3);font-family:var(--mono);font-size:10px">'+new Date(j.ts).toLocaleString('ru-RU')+'</span></div>'+
+      '<div class="metrics"><span>LL БК <b>'+j.llBk.toFixed(3)+'</b></span><span>LL Pin <b>'+j.llPin.toFixed(3)+'</b></span><span>LL ансамбль <b>'+j.llBlend.toFixed(3)+'</b></span><span>точнее: <span class="win">'+win+'</span></span><span>вес '+j.wBefore+'→<b>'+j.wAfter+'</b></span><span>попад. ансамбль <b>'+j.hitsBlend+'/15</b></span></div></div>';
+  }).join(''):'<div class="empty"><b>Журнал пуст</b>Зафиксируйте результат тиража вручную или нажмите «Обучить на архиве».</div>';
+  $('resultGrid').innerHTML=state.live.events.map((m,i)=>'<div class="result-cell"><div class="t">#'+(i+1)+' '+esc(m.home)+'</div><div class="opts">'+[0,1,2].map(o=>'<button data-res="'+i+','+o+'" class="'+(state.manualResult[i]===o?'on':'')+'">'+LBL[o]+'</button>').join('')+'</div></div>').join('');
+  drawWeight();
+}
+function drawWeight(){
+  const cv=$('wCanvas'),wrap=cv.parentElement,dpr=Math.min(devicePixelRatio||1,2),w=wrap.clientWidth,h=wrap.clientHeight;
+  if(!w)return;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const J=state.learn.journal.slice().reverse();
+  if(!J.length){ctx.fillStyle='#6E7890';ctx.textAlign='center';ctx.font='11px JetBrains Mono';ctx.fillText('нет записей обучения',w/2,h/2);return;}
+  const L=34,R=10,T=8,B=16,iw=w-L-R,ih=h-T-B;
+  const X=t=>L+(t/Math.max(1,J.length-1))*iw;
+  const Yw=v=>T+ih-((v-0)/100)*ih;
+  const llMax=Math.max(...J.map(j=>Math.max(j.llBk,j.llPin,j.llBlend)),1.5);
+  const Yl=v=>T+ih-(v/llMax)*ih;
+  ctx.strokeStyle='#27304385';ctx.beginPath();ctx.moveTo(L,T+ih);ctx.lineTo(w-R,T+ih);ctx.stroke();
+  const line=(get,Y,color,wd)=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=wd;J.forEach((j,t)=>{const y=Y(get(j));t?ctx.lineTo(X(t),y):ctx.moveTo(X(0),y);});ctx.stroke();};
+  line(j=>j.wAfter,Yw,'#FFB020',2.2);
+  line(j=>j.llBk,Yl,'#22D3EE',1.2);
+  line(j=>j.llPin,Yl,'#F44FD0',1.2);
+  line(j=>j.llBlend,Yl,'#2FD574',1.6);
+}
+function renderBacktest(){
+  if(!state.bt)return;
+  const best=state.bt.results.reduce((a,b)=>b.bank>a.bank?b:a);
+  $('btInfo').textContent=state.bt.n+' тиражей · банк '+money(state.settings.bank)+' · колонка '+state.settings.col+' ₽';
+  $('btGrid').innerHTML=state.bt.results.map(r=>{
+    const isBest=r===best;
+    return '<div class="bt-card'+(isBest?' best':'')+'"><div class="bt-name"><span style="color:'+r.color+'">●</span>'+r.name+(isBest?'<span class="tag">лучший банк</span>':'')+'</div>'+
+      '<div class="bt-kv"><span>Итоговый банк</span><b class="'+(r.bank>=state.settings.bank?'pos':'neg')+'">'+money(r.bank)+'</b></div>'+
+      '<div class="bt-kv"><span>Средний ROI</span><b class="'+(r.roi>=0?'pos':'neg')+'">'+(r.roi>=0?'+':'−')+pct(Math.abs(r.roi),0)+'</b></div>'+
+      '<div class="bt-kv"><span>Частота 9+</span><b>'+pct(r.hit9,0)+'</b></div>'+
+      '<div class="bt-kv"><span>12+ / 15</span><b>'+pct(r.hit12,0)+' / '+pct(r.hit15,1)+'</b></div>'+
+      '<div class="bt-kv"><span>Макс. просадка</span><b>'+pct(r.maxDD,0)+'</b></div>'+
+      '<div class="bt-kv"><span>Риск нехватки</span><b>'+pct(r.bust,0)+'</b></div>'+
+      '<div class="bt-bar"><i style="width:'+clamp(r.hit9*100,2,100)+'%;background:'+r.color+'"></i></div></div>';
+  }).join('');
+  const verdict=best.roi>=0?'На этом архиве лучшая стратегия формально в плюсе — но архив мал и частично реконструирован; не экстраполируйте на реальные деньги.':'Все стратегии на этом архиве в минусе — это ожидаемо при комиссии. Обучение и вэлью могут улучшить калибровку, но не отменяют минус тотализатора.';
+  $('btNote').innerHTML='<b>Вердикт:</b> '+verdict+' Архив: реальные вероятности №71 + реконструкция по агрегатам Super15; реальные завершённые тиражи добавляются автообновлением.';
+}
+function drawBacktest(){
+  const cv=$('btCanvas'),wrap=cv.parentElement,dpr=Math.min(devicePixelRatio||1,2),w=wrap.clientWidth,h=wrap.clientHeight;
+  if(!w)return;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  if(!state.bt){ctx.fillStyle='#6E7890';ctx.textAlign='center';ctx.font='12px JetBrains Mono';ctx.fillText('Нажмите «Прогнать бэктест»',w/2,h/2);return;}
+  const L=52,R=14,T=12,B=22,iw=w-L-R,ih=h-T-B;
+  let lo=Infinity,hi=-Infinity;state.bt.results.forEach(r=>r.path.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v);}));
+  const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+  const X=t=>L+(t/(state.bt.n))*iw,Y=v=>T+ih-((v-lo)/(hi-lo))*ih;
+  ctx.strokeStyle='#27304385';ctx.fillStyle='#6E7890';ctx.font='10px JetBrains Mono';ctx.textAlign='right';
+  for(let g=0;g<=3;g++){const v=lo+(hi-lo)*g/3,y=Y(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText(compact(v),L-5,y+3);}
+  ctx.textAlign='center';for(let t=0;t<=state.bt.n;t+=Math.max(1,Math.round(state.bt.n/5)))ctx.fillText(String(t),X(t),h-6);
+  state.bt.results.forEach(r=>{ctx.beginPath();ctx.strokeStyle=r.color;ctx.lineWidth=r.st==='smart'?2.4:1.6;r.path.forEach((v,t)=>t?ctx.lineTo(X(t),Y(v)):ctx.moveTo(X(0),Y(v)));ctx.stroke();});
+  ctx.setLineDash([2,4]);ctx.strokeStyle='#8A93A8';ctx.beginPath();ctx.moveTo(L,Y(state.settings.bank));ctx.lineTo(w-R,Y(state.settings.bank));ctx.stroke();ctx.setLineDash([]);
+}
+let raf=false;
+function update(force=false){
+  computeModel();
+  if(force||state.settings.strategy!=='manual')applyStrategy();
+  computeAnalytics();
+  if(raf)return;raf=true;
+  requestAnimationFrame(()=>{raf=false;renderMatches();renderTicket();renderAnalytics();renderCoupon();updateBulk();if(state.ui.drawer!==null)renderDrawer();scheduleSim();persist();});
+}
+function visibleIdx(){
+  let idx=state.live.events.map((m,i)=>i);
+  const q=state.ui.search.trim().toLowerCase();
+  if(q)idx=idx.filter(i=>{const m=state.live.events[i];return (m.home+' '+m.away+' '+m.lg).toLowerCase().includes(q);});
+  if(state.ui.league!=='all')idx=idx.filter(i=>state.live.events[i].lg===state.ui.league);
+  const c=state.cache;
+  if(state.ui.sort==='conf')idx.sort((a,b)=>c[b].top-c[a].top);
+  else if(state.ui.sort==='risk')idx.sort((a,b)=>c[b].risk-c[a].risk);
+  else if(state.ui.sort==='value')idx.sort((a,b)=>c[b].bestValue-c[a].bestValue);
+  else if(state.ui.sort==='skew')idx.sort((a,b)=>c[b].skew-c[a].skew);
+  return idx;
+}
+function renderMatches(){
+  const idx=visibleIdx();
+  $('matchCount').textContent='показано '+idx.length+' / 15';
+  $('emptyMatches').hidden=idx.length>0;
+  const showSrc=state.settings.showSrc;
+  $('matchList').innerHTML=idx.map(i=>{
+    const m=state.live.events[i],c=state.cache[i],p=state.picks[i];
+    const conf=c.top>=.5?'conf-hi':c.top>=.42?'conf-mid':'conf-lo';
+    const badges=[c.consensus?'<span class="badge ok">БК≈Pin</span>':'<span class="badge warn">БК≠Pin</span>'];
+    if(c.bestValue>=1.18)badges.push('<span class="badge value">вэлью ×'+c.bestValue.toFixed(2).replace('.',',')+'</span>');
+    if(c.skew>=8)badges.push('<span class="badge skew">перекос '+c.skew.toFixed(0)+'п.п.</span>');
+    if(c.top<.44)badges.push('<span class="badge warn">риск</span>');
+    let src='';
+    if(showSrc){
+      const row=(lab,cls,arr)=>{const mx=argmax(arr);return '<span class="lab '+cls+'">'+lab+'</span>'+[0,1,2].map(o=>'<span class="cell'+(o===mx?' hot':'')+'">'+arr[o].toFixed(1)+'</span>').join('');};
+      src='<div class="src-rows"><span class="h"></span><span class="h" style="text-align:right">1</span><span class="h" style="text-align:right">X</span><span class="h" style="text-align:right">2</span>'+
+        row('Пул','pool',m.pool)+row('БК','bk',m.bk)+row('Pin','pin',m.pin)+'</div>';
+    }
+    const picks=[0,1,2].map(o=>{
+      const on=p[o]?' on':'';const val=c.value[o]>=1.18?'<span class="pk-val">▲'+c.value[o].toFixed(2).replace('.',',')+'</span>':'';
+      return '<button class="pick-btn'+on+'" data-pick="'+i+','+o+'" aria-pressed="'+(p[o]?1:0)+'">'+val+'<div class="pk-top"><span class="pk-label">'+LBL[o]+'</span><span class="pk-prob">'+pct(c.fin[o],0)+'</span></div></button>';
+    }).join('');
+    return '<article class="mrow '+conf+'"><div class="mrow-top"><label class="check"><input type="checkbox" data-check="'+i+'"'+(state.ui.selected.has(i)?' checked':'')+'><span></span></label>'+
+      '<div class="m-teams"><div class="m-names">'+esc(m.home)+(m.away?'<span class="vs">—</span>'+esc(m.away):'')+'</div><div class="m-sub"><span class="lg">'+esc(m.lg)+'</span><span>#'+(i+1)+'</span></div></div>'+
+      '<div class="m-badges">'+badges.join('')+'</div><button class="info-btn" data-info="'+i+'">Разбор →</button></div>'+src+'<div class="m-picks">'+picks+'</div></article>';
+  }).join('');
+}
+function renderTicket(){
+  const A=state.A,s=state.settings;
+  $('ticketStrategy').textContent=STRATS[s.strategy];
+  $('dots').innerHTML=state.picks.map((p,i)=>{const n=p[0]+p[1]+p[2];return '<span class="dot s'+n+'" title="'+esc(state.live.events[i].home)+'">'+(n||'·')+'</span>';}).join('');
+  const warn=$('ticketWarn');
+  if(!A.complete){warn.hidden=false;warn.className='warn-box warn';warn.textContent='Купон неполный: '+A.filled+' из 15. Заполните все события или нажмите «Собрать».';}
+  else if(A.cost>s.bank){warn.hidden=false;warn.className='warn-box danger';warn.textContent='Стоимость '+money(A.cost)+' превышает банк '+money(s.bank)+'. Уменьшите двойки (максимум '+Math.floor(Math.log2(Math.max(1,Math.floor(s.bank/s.col))))+' при этом банке).';}
+  else warn.hidden=true;
+  setFlash($('statCombos'),A.complete?fmtInt(A.combos):'—');
+  setFlash($('statCost'),A.complete?money(A.cost):'—');
+  setFlash($('statP9'),pct(A.p9,1));
+  $('statP12').textContent=pct(A.p12,2);
+  $('statP15').textContent=A.p15>1e-9?('1 : '+fmtInt(1/A.p15)):'≈ 0';
+  $('statExp').textContent=A.exp.toFixed(1).replace('.',',')+' ± '+A.sd.toFixed(1).replace('.',',');
+  const evEl=$('evVal'),roiEl=$('evRoi');
+  if(A.ev===null){evEl.textContent='—';evEl.style.color='var(--tx3)';roiEl.textContent='';}
+  else{setFlash(evEl,(A.ev>=0?'+':'−')+compact(Math.abs(A.ev))+' ₽');evEl.style.color=A.ev>=0?'var(--green)':'var(--red2)';
+    const roi=A.ev/A.cost;roiEl.textContent='ROI '+(roi>=0?'+':'−')+pct(Math.abs(roi),0);roiEl.style.color=roi>=0?'var(--green)':'var(--red2)';roiEl.style.background=roi>=0?'#2FD57414':'#E8112D14';roiEl.style.border='1px solid '+(roi>=0?'#2FD57444':'#E8112D44');}
+  const adv=$('advice');
+  if(!A.complete)adv.innerHTML='Заполните купон для оценки риска.';
+  else if(s.bank<=0)adv.innerHTML='<span class="wrn">Укажите банк.</span>';
+  else if(A.cost>s.bank)adv.innerHTML='<span class="neg">Ставка больше банка.</span> Максимум колонок: '+Math.floor(s.bank/s.col)+'.';
+  else{const share=A.cost/s.bank;
+    if(A.ev>0)adv.innerHTML='<span class="pos">Формальный перевес '+pct(A.ev/A.cost,0)+'.</span> Неустойчив. Дисциплина: ≤2% банка ('+money(s.bank*.02)+').';
+    else adv.innerHTML='<span class="neg">EV отрицательное ('+pct(A.ev/A.cost,0)+').</span> При комиссии '+s.rake+'% это ожидаемо. Комфортный риск ≤1% банка (<b>'+money(s.bank*.01)+'</b>)'+(share>.01?' — купон за '+pct(share,1)+' банка дорог.':' или пропуск.');}
+  $('btnSave').disabled=!A.complete||A.cost>s.bank;
+  $('mbStats').innerHTML='<b>'+(A.complete?fmtInt(A.combos):'0')+'</b> комб · <b>'+(A.complete?compact(A.cost):'—')+' ₽</b> · 9+: <b>'+pct(A.p9,0)+'</b>';
+}
+function renderAnalytics(){
+  const A=state.A;
+  const maxP=Math.max(...[9,10,11,12,13,14,15].map(k=>A.dist[k]),1e-9);
+  const W=640,H=250,L=44,R=10,Tp=30,B=44,iw=W-L-R,ih=H-Tp-B,bw=54,gap=(iw-7*bw)/6;
+  let bars='',grid='';
+  for(let g=0;g<=3;g++){const v=maxP*1.12*g/3,y=Tp+ih-(v/(maxP*1.12))*ih;grid+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#27304385"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#6E7890" font-family="JetBrains Mono">'+(v*100).toFixed(v<.01?2:1).replace('.',',')+'%</text>';}
+  [9,10,11,12,13,14,15].forEach((k,j)=>{const p=A.dist[k],h=Math.max(2,(p/(maxP*1.12))*ih),x=L+j*(bw+gap),y=Tp+ih-h;
+    bars+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="6" fill="'+HUES[k]+'" opacity=".92"><title>'+k+' из 15: '+pct(p,3)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(y-7)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+HUES[k]+'" font-family="JetBrains Mono">'+pct(p,p<.01?2:1)+'</text><text x="'+(x+bw/2)+'" y="'+(Tp+ih+16)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#F2F5FA" font-family="Russo One">'+k+'</text><text x="'+(x+bw/2)+'" y="'+(Tp+ih+31)+'" text-anchor="middle" font-size="9" fill="#6E7890" font-family="JetBrains Mono">≈'+compact(A.payouts[k])+'₽</text>';});
+  $('distChart').innerHTML='<svg class="dist-svg" viewBox="0 0 '+W+' '+H+'" role="img">'+grid+bars+'</svg>';
+  $('distMiss').textContent='мимо приза (≤8): '+pct(1-A.p9,1);
+  $('distExp').textContent='В среднем угаданных: '+A.exp.toFixed(1).replace('.',',')+' из 15 · σ='+A.sd.toFixed(2).replace('.',',');
+  const evB=$('evBig'),evR=$('evBigRoi');
+  if(A.ev===null){evB.textContent='—';evB.className='ev-big';evR.textContent='купон неполный';evR.className='ev-roi neg';}
+  else{setFlash(evB,(A.ev>=0?'+':'−')+compact(Math.abs(A.ev))+' ₽');evB.className='ev-big '+(A.ev>=0?'pos':'neg');const roi=A.ev/A.cost;evR.textContent='ROI '+(roi>=0?'+':'−')+pct(Math.abs(roi),1);evR.className='ev-roi '+(roi>=0?'pos':'neg');}
+  $('evCost').textContent=A.complete?money(A.cost)+' ('+fmtInt(A.combos)+' кол.)':'—';
+  $('evAny').textContent=pct(A.p9,1);
+  $('evBankPct').textContent=(A.complete&&state.settings.bank>0)?pct(A.cost/state.settings.bank,1):'—';
+  $('evNote').textContent='Фонд = пул × (1 − '+state.settings.rake+'%). Разбивка Супер15: 9=32%, 10=18%, 11–14=по 10%, 15=10%+джекпот. Выплаты — оценка по популярности; EV консервативный. Отрицательный EV — норма.';
+  let rows='',psum=0;
+  for(let k=9;k<=15;k++){psum+=A.dist[k];rows+='<tr><td><span class="cat-dot" style="background:'+HUES[k]+'"></span>'+k+' из 15'+(k===15?' 🏆':'')+'</td><td>'+pct(A.dist[k],A.dist[k]<.01?3:2)+'</td><td>'+fmtInt(A.winners[k])+'</td><td>'+money(A.payouts[k])+'</td><td>'+money(A.dist[k]*A.payouts[k])+'</td></tr>';}
+  $('catBody').innerHTML=rows;$('catPsum').textContent=pct(psum,1);$('catEv').textContent=money(A.gross);
+}
+function renderCoupon(){
+  const A=state.A;
+  $('couponNote').textContent=A.complete?fmtInt(A.combos)+' комб · '+money(A.cost):'неполный';
+  $('couponList').innerHTML=state.live.events.map((m,i)=>{
+    const c=state.cache[i],p=state.picks[i];const sel=p.map((v,o)=>v?LBL[o]:null).filter(Boolean).join('/')||'—';
+    return '<div class="bt-kv" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span>#'+(i+1)+' '+esc(m.home)+(m.away?' — '+esc(m.away):'')+'</span><b style="color:var(--red2)">'+sel+'</b> <b style="color:var(--cyan)">'+pct(c.fin[argmax(c.fin)],0)+'</b></div>';
+  }).join('');
+  const skews=state.cache.map((c,i)=>({i,skew:c.skew,m:state.live.events[i],c})).sort((a,b)=>b.skew-a.skew).slice(0,6);
+  $('skewList').innerHTML=skews.map(s=>{
+    const o=argmax(s.c.pool.map((p,o)=>Math.abs(p-s.c.bk[o])));
+    const dir=s.c.pool[o]>s.c.bk[o]?'+':'−';
+    return '<div class="bt-kv" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span>#'+(s.i+1)+' '+esc(s.m.home)+'</span><b style="color:var(--cyan)">'+dir+Math.abs(s.c.pool[o]-s.c.bk[o]).toFixed(1)+' п.п. ('+LBL[o]+')</b></div>';
+  }).join('');
+}
+function renderLearn(){
+  const L=state.learn,s=state.settings;
+  $('lrnW').innerHTML=s.wB+' / '+(100-s.wB)+' <small>БК/Pin</small>';
+  $('lrnN').textContent=L.journal.length;
+  $('learnCnt').textContent=L.journal.length?('· '+L.journal.length):'';
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const ll=avg(L.calib.blend);$('lrnLL').textContent=ll!==null?ll.toFixed(3):'—';
+  const hit=L.journal.length?L.journal.reduce((a,j)=>a+j.hitsBlend,0)/(L.journal.length*15):null;
+  $('lrnHit').textContent=hit!==null?pct(hit,0):'—';
+  const cal=[['БК',avg(L.calib.bk),'#22D3EE'],['Pinnacle',avg(L.calib.pin),'#F44FD0'],['Пул',avg(L.calib.pool),'#FFB020'],['Ансамбль',avg(L.calib.blend),'#2FD574']];
+  const mx=Math.max(...cal.map(c=>c[1]||0),1);
+  $('calibBars').innerHTML=cal.map(c=>'<div class="bar-row"><span class="bar-label">'+c[0]+'</span><div class="bar-track"><div class="seg" style="width:'+((c[1]||0)/mx*100)+'%;background:'+c[2]+';color:#0D0F14">'+(c[1]!==null?c[1].toFixed(3):'')+'</div></div></div>').join('');
+  $('journalNote').textContent=L.journal.length+' записей';
+  $('journal').innerHTML=L.journal.length?L.journal.map(j=>{
+    const provCls=j.prov==='manual'?'manual':(j.prov==='recon'?'recon':'real');
+    const provTxt=j.prov==='manual'?'вручную':(j.prov==='recon'?'реконструкция':'реальный');
+    const win=j.llBk<j.llPin?'БК':(j.llPin<j.llBk?'Pin':'=');
+    return '<div class="j-row"><div class="top"><span class="num">Тираж №'+j.num+'</span><span class="prov '+provCls+'">'+provTxt+'</span><span style="color:var(--tx3);font-family:var(--mono);font-size:10px">'+new Date(j.ts).toLocaleString('ru-RU')+'</span></div>'+
+      '<div class="metrics"><span>LL БК <b>'+j.llBk.toFixed(3)+'</b></span><span>LL Pin <b>'+j.llPin.toFixed(3)+'</b></span><span>LL ансамбль <b>'+j.llBlend.toFixed(3)+'</b></span><span>точнее: <span class="win">'+win+'</span></span><span>вес '+j.wBefore+'→<b>'+j.wAfter+'</b></span><span>попад. ансамбль <b>'+j.hitsBlend+'/15</b></span></div></div>';
+  }).join(''):'<div class="empty"><b>Журнал пуст</b>Зафиксируйте результат тиража вручную или нажмите «Обучить на архиве».</div>';
+  $('resultGrid').innerHTML=state.live.events.map((m,i)=>'<div class="result-cell"><div class="t">#'+(i+1)+' '+esc(m.home)+'</div><div class="opts">'+[0,1,2].map(o=>'<button data-res="'+i+','+o+'" class="'+(state.manualResult[i]===o?'on':'')+'">'+LBL[o]+'</button>').join('')+'</div></div>').join('');
+  drawWeight();
+}
+function drawWeight(){
+  const cv=$('wCanvas'),wrap=cv.parentElement,dpr=Math.min(devicePixelRatio||1,2),w=wrap.clientWidth,h=wrap.clientHeight;
+  if(!w)return;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const J=state.learn.journal.slice().reverse();
+  if(!J.length){ctx.fillStyle='#6E7890';ctx.textAlign='center';ctx.font='11px JetBrains Mono';ctx.fillText('нет записей обучения',w/2,h/2);return;}
+  const L=34,R=10,T=8,B=16,iw=w-L-R,ih=h-T-B;
+  const X=t=>L+(t/Math.max(1,J.length-1))*iw;
+  const Yw=v=>T+ih-((v-0)/100)*ih;
+  const llMax=Math.max(...J.map(j=>Math.max(j.llBk,j.llPin,j.llBlend)),1.5);
+  const Yl=v=>T+ih-(v/llMax)*ih;
+  ctx.strokeStyle='#27304385';ctx.beginPath();ctx.moveTo(L,T+ih);ctx.lineTo(w-R,T+ih);ctx.stroke();
+  const line=(get,Y,color,wd)=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=wd;J.forEach((j,t)=>{const y=Y(get(j));t?ctx.lineTo(X(t),y):ctx.moveTo(X(0),y);});ctx.stroke();};
+  line(j=>j.wAfter,Yw,'#FFB020',2.2);
+  line(j=>j.llBk,Yl,'#22D3EE',1.2);
+  line(j=>j.llPin,Yl,'#F44FD0',1.2);
+  line(j=>j.llBlend,Yl,'#2FD574',1.6);
+}
+function drawSim(){
+  const cv=$('simCanvas'),wrap=cv.parentElement,dpr=Math.min(devicePixelRatio||1,2),w=wrap.clientWidth,h=wrap.clientHeight;
+  if(!w)return;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const sim=state.sim;ctx.font='11px JetBrains Mono';
+  if(!sim){ctx.fillStyle='#6E7890';ctx.textAlign='center';const msg=!state.A.complete?'Соберите полный купон':(state.settings.bank<=0?'Укажите банк':(state.A.cost>state.settings.bank?'Ставка больше банка':'Расчёт…'));ctx.fillText(msg,w/2,h/2);return;}
+  const L=54,R=60,T=12,B=24,iw=w-L-R,ih=h-T-B;
+  let lo=Infinity,hi=-Infinity;sim.p10.forEach(v=>lo=Math.min(lo,v));sim.p90.forEach(v=>hi=Math.max(hi,v));lo=Math.min(lo,sim.start);hi=Math.max(hi,sim.start);const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+  const X=t=>L+(t/sim.T)*iw,Y=v=>T+ih-((v-lo)/(hi-lo))*ih;
+  ctx.strokeStyle='#27304385';ctx.fillStyle='#6E7890';ctx.textAlign='right';
+  for(let g=0;g<=3;g++){const v=lo+(hi-lo)*g/3,y=Y(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText(compact(v),L-6,y+4);}
+  ctx.textAlign='center';[0,30,60,90,120].forEach(t=>ctx.fillText(String(t),X(t),h-8));
+  const grad=ctx.createLinearGradient(0,T,0,T+ih);grad.addColorStop(0,'rgba(232,17,45,.3)');grad.addColorStop(1,'rgba(62,166,255,.06)');
+  ctx.beginPath();sim.p90.forEach((v,t)=>t?ctx.lineTo(X(t),Y(v)):ctx.moveTo(X(0),Y(v)));for(let t=sim.T;t>=0;t--)ctx.lineTo(X(t),Y(sim.p10[t]));ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  const line=(arr,color,dash,wd)=>{ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=wd;arr.forEach((v,t)=>t?ctx.lineTo(X(t),Y(v)):ctx.moveTo(X(0),Y(v)));ctx.stroke();ctx.setLineDash([]);};
+  line(sim.p90,'#22D3EE',[4,4],1.2);line(sim.p10,'#FFB020',[4,4],1.2);line(sim.p50,'#FF3B52',[],2.4);
+  ctx.textAlign='left';ctx.fillStyle='#22D3EE';ctx.fillText(compact(sim.p90[sim.T]),w-R+6,Y(sim.p90[sim.T])+4);ctx.fillStyle='#FF3B52';ctx.fillText(compact(sim.p50[sim.T]),w-R+6,Y(sim.p50[sim.T])+4);ctx.fillStyle='#FFB020';ctx.fillText(compact(sim.p10[sim.T]),w-R+6,Y(sim.p10[sim.T])+4);
+}
+function renderSaved(){
+  $('savedCnt').textContent=state.saved.length?('· '+state.saved.length):'';
+  $('savedEmpty').hidden=state.saved.length>0;
+  $('savedList').innerHTML=state.saved.map((sv,i)=>{
+    const counts=sv.picks.map(p=>p[0]+p[1]+p[2]);const complete=counts.every(c=>c>0);const combos=complete?counts.reduce((a,c)=>a*c,1):0;
+    const hs=state.cache.map((c,j)=>sv.picks[j].reduce((a,v,o)=>a+v*c.fin[o],0));const d=hitsDist(hs);let p9=0;for(let k=9;k<=15;k++)p9+=d[k];
+    return '<div class="save-card" draggable="true" data-si="'+i+'"><div class="save-head"><span class="drag-handle">⋮⋮</span><input class="save-name" data-rename="'+i+'" value="'+esc(sv.name)+'" maxlength="48"><button class="icon-btn" data-up="'+i+'">↑</button><button class="icon-btn" data-down="'+i+'">↓</button></div>'+
+      '<div class="save-meta"><span class="strat">'+esc(STRATS[sv.strategy]||'Вручную')+'</span><span><b>'+fmtInt(combos)+'</b> комб</span><span><b>'+money(combos*(sv.col||50))+'</b></span><span>9+: <b>'+pct(p9,0)+'</b></span><span>'+esc(sv.date||'')+'</span></div>'+
+      '<div class="save-dots">'+counts.map(n=>'<span class="dot s'+n+'">'+(n||'·')+'</span>').join('')+'</div>'+
+      '<div class="save-actions"><button class="btn small" data-load="'+i+'">📥 Загрузить</button><span class="spacer"></span><button class="btn small danger" data-del="'+i+'">Удалить</button></div></div>';
+  }).join('');
+}
+function updateBulk(){const n=state.ui.selected.size;$('bulkBar').classList.toggle('show',n>0);$('bulkCount').textContent=n+' выбрано';}
+function renderHero(){
+  $('drawNum').textContent='№ '+state.live.num;
+  $('drawDates').textContent='15 матчей · приз от 9 угаданных · сложность '+state.live.difficulty;
+  $('poolVal').textContent=money(state.live.pool);$('fundVal').textContent=money(state.live.fund);
+  const leagues=[...new Set(state.live.events.map(m=>m.lg))];
+  $('leagueChips').innerHTML=leagues.slice(0,6).map(l=>'<span class="chip">'+esc(l.split('.')[0])+'</span>').join('')+'<span class="chip">15 · 1X2</span>';
+  const pb=$('provBadge');
+  if(state.live.provenance==='real'){pb.className='prov-badge';pb.textContent='РЕАЛЬНЫЙ СНИМОК';}
+  else if(state.live.provenance==='live'){pb.className='prov-badge';pb.textContent='LIVE · ТОТОБРИФ';}
+  else{pb.className='prov-badge recon';pb.textContent='ИМПОРТ / ОБНОВЛЕНО';}
+  const lf=$('leagueFilter');const cur=lf.value;lf.innerHTML='<option value="all">Все лиги</option>'+leagues.map(l=>'<option value="'+esc(l)+'">'+esc(l)+'</option>').join('');lf.value=leagues.includes(cur)?cur:'all';
+}
+function countUp(el,target,ms){const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=money(target*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+function tickCd(){let ms=state.live.deadline-Date.now();const el=$('cd');if(ms<=0){el.textContent='00:00:00';return;}const h=(ms/3600e3)|0,m=(ms%3600e3/60e3)|0,s=(ms%60e3/1e3)|0;el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function renderSync(){const c=$('syncChip');const d=new Date(state.sync.ts);c.textContent=(state.sync.status==='live'?'⟳ live ':'⟳ снимок ')+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});c.classList.toggle('err',state.sync.status==='error');c.title='Автообновление: '+state.sync.status+' · '+d.toLocaleString('ru-RU');}
+function barRow(label,p,pick,final){const segs=[0,1,2].map(o=>{const w=(p[o]*100).toFixed(1);const txt=p[o]>=.14?LBL[o]+' '+Math.round(p[o]*100)+'%':'';return '<div class="seg '+(o===0?'s1':o===1?'sx':'s2')+'" style="width:'+w+'%">'+txt+'</div>';}).join('');return '<div class="bar-row'+(final?' final':'')+'"><span class="bar-label">'+label+'</span><div class="bar-track">'+segs+'</div><span class="bar-pick">'+LBL[pick]+'</span></div>';}
+function renderDrawer(){
+  const i=state.ui.drawer;if(i===null)return;const m=state.live.events[i],c=state.cache[i],p=state.picks[i];
+  $('drawerTitle').textContent=m.home+(m.away?' — '+m.away:'');
+  $('drawerSub').textContent=m.lg+' · событие '+(i+1)+' из 15';
+  const finPick=argmax(c.fin);
+  const picks=[0,1,2].map(o=>'<button class="pick-btn'+(p[o]?' on':'')+'" data-dpick="'+o+'"><div class="pk-top"><span class="pk-label">'+LBL[o]+'</span><span class="pk-prob">'+pct(c.fin[o],1)+'</span></div><div class="pk-crowd" style="font-size:10px;color:var(--tx3)">пул '+pct(c.pool[o],0)+' · вэлью ×'+c.value[o].toFixed(2).replace('.',',')+'</div></button>').join('');
+  $('drawerBody').innerHTML=
+    '<div class="d-sec"><div class="d-sec-title">Ваш выбор</div><div class="d-picks">'+picks+'</div><button class="btn rec-btn" data-drec="1">★ Рекомендация модели: '+LBL[finPick]+' · '+pct(c.fin[finPick],1)+'</button></div>'+
+    '<div class="d-sec"><div class="d-sec-title">Три источника + ансамбль</div>'+barRow('Пул (толпа)',c.pool,argmax(c.pool))+barRow('Букмекер',c.bk,argmax(c.bk))+barRow('Pinnacle',c.pin,argmax(c.pin))+barRow('Ансамбль',c.fin,finPick,true)+
+    '<div class="legend"><span><i style="background:#FF3B52"></i>П1</span><span><i style="background:#FFB020"></i>X</span><span><i style="background:#3EA6FF"></i>П2</span><span style="margin-left:auto">'+(c.consensus?'✓ БК≈Pin':'⚠ БК≠Pin')+'</span></div></div>'+
+    '<div class="d-sec"><div class="d-sec-title">Перекосы и вэлью</div><div class="kv-grid">'+
+    '<div class="kv"><div class="k">Пул − БК (макс)</div><div class="v">'+(Math.max(...[0,1,2].map(o=>Math.abs(c.pool[o]-c.bk[o])))*100).toFixed(1)+' <small>п.п.</small></div></div>'+
+    '<div class="kv"><div class="k">Пул − Pin (макс)</div><div class="v">'+(Math.max(...[0,1,2].map(o=>Math.abs(c.pool[o]-c.pin[o])))*100).toFixed(1)+' <small>п.п.</small></div></div>'+
+    '<div class="kv"><div class="k">Лучший вэлью</div><div class="v" style="color:var(--magenta)">×'+c.bestValue.toFixed(2).replace('.',',')+'</div></div>'+
+    '<div class="kv"><div class="k">Уверенность</div><div class="v">'+pct(c.top,0)+'</div></div></div></div>';
+}
+function openDrawer(i){state.ui.drawer=i;renderDrawer();$('scrim').classList.add('show');$('drawer').classList.add('open');document.documentElement.style.overflow='hidden';}
+function closeDrawer(){state.ui.drawer=null;$('scrim').classList.remove('show');$('drawer').classList.remove('open');document.documentElement.style.overflow='';}
+function toast(msg,type='info',undoFn=null){const box=$('toasts');while(box.children.length>=3)box.firstChild.remove();
+  const el=document.createElement('div');el.className='toast '+type;el.innerHTML='<span class="toast-msg">'+msg+'</span>'+(undoFn?'<button class="toast-undo">Отменить</button>':'')+'<button class="toast-x">✕</button>';box.appendChild(el);
+  const kill=()=>{el.classList.add('out');setTimeout(()=>el.remove(),260);};const timer=setTimeout(kill,6500);
+  el.querySelector('.toast-x').onclick=()=>{clearTimeout(timer);kill();};
+  if(undoFn)el.querySelector('.toast-undo').onclick=()=>{clearTimeout(timer);kill();undoFn();toast('Действие отменено','success');};}
+function setStrategy(v){state.settings.strategy=v;$('strategySelect').value=v;}
+function manualPick(i,o){state.picks[i][o]=state.picks[i][o]?0:1;setStrategy('manual');update();}
+function generate(){if(state.settings.strategy==='manual')setStrategy('smart');applyStrategy();update(true);const A=state.A;toast('Купон собран · '+STRATS[state.settings.strategy]+': <b>'+fmtInt(A.combos)+'</b> комб за <b>'+money(A.cost)+'</b>, шанс 9+ — <b>'+pct(A.p9,0)+'</b>','success');}
+function saveTicket(){if(!state.A.complete||state.A.cost>state.settings.bank){toast('Купон неполный или дороже банка','warn');return;}
+  state.saved.unshift({id:Date.now(),name:'Купон №'+(state.saved.length+1)+' · '+STRATS[state.settings.strategy],picks:clone(state.picks),strategy:state.settings.strategy,col:state.settings.col,date:new Date().toLocaleDateString('ru-RU')});
+  persist();renderSaved();toast('Купон сохранён','success');}
+function ticketText(){const lines=state.live.events.map((m,i)=>{const sel=state.picks[i].map((v,o)=>v?LBL[o]:null).filter(Boolean).join('/');return (i+1)+'. '+m.home+(m.away?' — '+m.away:'')+': '+(sel||'—');});const A=state.A;return 'ТОТО·ЛАБ · тираж №'+state.live.num+'\n'+lines.join('\n')+'\n—\nКомбинации: '+A.combos+' · Стоимость: '+money(A.cost)+' · Шанс 9+: '+pct(A.p9,1)+' · EV: '+(A.ev!==null?money(A.ev):'—');}
+function exportJSON(){if(!state.A.complete){toast('Сначала заполните купон','warn');return;}
+  const data={app:'toto-lab',version:2,live:state.live,picks:state.picks,settings:state.settings,summary:{combos:state.A.combos,cost:state.A.cost,p9:state.A.p9,ev:state.A.ev}};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='toto-lab-'+state.live.num+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('JSON скачан','success');}
+function copyTicket(){if(!state.A.complete){toast('Сначала заполните купон','warn');return;}const txt=ticketText();const done=()=>toast('Прогноз скопирован','success');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>fbCopy(txt,done));else fbCopy(txt,done);}
+function fbCopy(txt,done){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Не удалось скопировать','danger');}ta.remove();}
+function importJSON(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);
+  const live=d.live&&Array.isArray(d.live.events)&&d.live.events.length===15?d.live:null;
+  if(!live)throw new Error('нужен live.events[15]');
+  const snap={live:clone(state.live),picks:clone(state.picks)};
+  live.events.forEach(ev=>{ev.pool=norm3(ev.pool).map(v=>v*100);ev.bk=norm3(ev.bk).map(v=>v*100);ev.pin=norm3(ev.pin).map(v=>v*100);});
+  live.provenance='import';state.live=live;
+  if(Array.isArray(d.picks)&&d.picks.length===15){state.picks=d.picks.map(p=>[0,1,2].map(o=>p[o]?1:0));setStrategy('manual');}else{if(state.settings.strategy==='manual')setStrategy('smart');applyStrategy();}
+  state.sync={ts:Date.now(),status:'import'};renderHero();renderSync();update(true);
+  toast('Тираж импортирован','success',()=>{state.live=snap.live;state.picks=snap.picks;renderHero();update();});
+}catch(e){toast('Импорт не удался: '+esc(e.message),'danger');}};r.readAsText(file);}
+async function autoRefresh(manual){
+  const chip=$('syncChip');chip.textContent='⟳ обновление…';
+  const proxies=[
+    u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+    u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
+    u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),
+    u=>'https://api.cors.lol/?url='+encodeURIComponent(u)
+  ];
+  const fetchText=async u=>{
+    let lastErr;
+    for(const p of proxies){
+      try{const r=await fetch(p(u),{cache:'no-store'});if(r.ok){const t=await r.text();if(t&&t.length>500)return t;}else lastErr='http '+r.status;}
+      catch(e){lastErr=e.message;}
+    }
+    throw new Error('все прокси: '+(lastErr||'нет ответа'));
+  };
+  try{
+    const home=await fetchText('https://totobrief.com/');
+    const m=home.match(/results\/fonbet\/(\d+)/);
+    if(!m)throw new Error('ссылка на тираж не найдена');
+    const id=m[1];
+    const page=await fetchText('https://totobrief.com/results/fonbet/'+id);
+    const parsed=parseTotobrief(page);
+    if(!parsed||parsed.events.length!==15)throw new Error('разбор не удался');
+    const snap=clone(state.live);
+    parsed.provenance='live';state.live=parsed;
+    if(state.settings.strategy==='manual')setStrategy('smart');
+    state.sync={ts:Date.now(),status:'live'};renderHero();renderSync();update(true);
+    toast('Автообновление: тираж №'+parsed.num+' загружен','success',()=>{state.live=snap;renderHero();update();});
+  }catch(e){
+    state.sync={ts:state.sync.ts,status:'error'};renderSync();
+    if(manual)toast('Все прокси/сайты не ответили — остаёмся на снимке. Можно ввести результаты вручную во вкладке «Обучение».','warn');
+  }
+}
+function parseTotobrief(html){
+  try{
+    const num=(html.match(/№(\d+)/)||[])[1];
+    const grab=re=>{const m=html.match(re);return m?+m[1].replace(/\s/g,'').replace(',','.'):null;};
+    const pool=grab(/Пул<\/[^>]+>\s*<[^>]+>([\d\s]+)/);
+    const jackpot=grab(/Джекпот<\/[^>]+>\s*<[^>]+>([\d\s]+)/);
+    const fund=grab(/Призовой фонд<\/[^>]+>\s*<[^>]+>([\d\s]+)/);
+    const coupons=grab(/купонов<\/[^>]+>\s*<[^>]+>([\d\s]+)/);
+    const bets=grab(/Число ставок<\/[^>]+>\s*<[^>]+>([\d\s]+)/);
+    const diff=grab(/Сложность<\/[^>]+>\s*<[^>]+>([\d.,\s]+)/);
+    const events=[];
+    const rows=html.split(/<tr/).slice(1);
+    for(const r of rows){
+      const cells=[...r.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(x=>x[1]);
+      if(cells.length<5)continue;
+      const nameCell=cells[1]||cells[0];
+      const nameText=nameCell.replace(/<[^>]+>/g,'|').replace(/\s+/g,' ').trim();
+      const parts=nameText.split('|').map(s=>s.trim()).filter(Boolean);
+      const home=parts[0]||'';const away=parts[1]||'';const lg=parts[2]||'';
+      if(!home)continue;
+      const c1=cells[2],cX=cells[3],c2=cells[4];
+      const numsOf=c=>[...c.replace(/<[^>]+>/g,' ').matchAll(/(\d+[.,]\d+|\d+)/g)].map(x=>+x[1].replace(',','.'));
+      const n1=numsOf(c1),nX=numsOf(cX),n2=numsOf(c2);
+      if(n1.length<2||nX.length<2||n2.length<2)continue;
+      const pool=[n1[0],nX[0],n2[0]];
+      const bk=[n1[1],nX[1],n2[1]];
+      const pin=(n1.length>=3&&nX.length>=3&&n2.length>=3)?[n1[2],nX[2],n2[2]]:null;
+      events.push({home,away,lg,pool,bk,pin});
+      if(events.length===15)break;
+    }
+    if(events.length!==15)return null;
+    const oldPin=state.live.events.map(e=>e.pin);
+    events.forEach((ev,i)=>{if(!ev.pin)ev.pin=oldPin[i];});
+    return {num:+num||state.live.num,pool:pool||state.live.pool,fund:fund||Math.round((pool||state.live.pool)*0.9),jackpot:jackpot||state.live.jackpot,
+      coupons:coupons||state.live.coupons,bets:bets||state.live.bets,difficulty:diff||state.live.difficulty,deadline:state.live.deadline,events};
+  }catch(e){return null;}
+}
+const RANGES=[['wB','wBVal',v=>v+'%'],['temp','tempVal',v=>'T='+(v/100).toFixed(2).replace('.',',')],['rake','rakeVal',v=>v+'%']];
+function paintRange(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');}
+function syncControls(){RANGES.forEach(([id,out,fmt])=>{const el=$(id);el.value=state.settings[id];paintRange(el);$(out).textContent=fmt(+el.value);});
+  $('strategySelect').value=state.settings.strategy;$('doublesVal').textContent=state.settings.doubles;$('colSelect').value=String(state.settings.col);$('bankInput').value=state.settings.bank;$('srcToggle').checked=state.settings.showSrc;}
+function setTab(t){state.ui.tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  document.querySelectorAll('.tabpage').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));
+  if(t==='backtest'&&!state.bt)runBacktest();
+  if(t==='learn')renderLearn();
+  if(t==='saved')renderSaved();
+  if(t==='analytics')scheduleSim();
+  window.scrollTo({top:0,behavior:'smooth'});}
+function bindEvents(){
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+  $('navGenerate').onclick=generate;$('btnGenerate').onclick=generate;$('mbGen').onclick=generate;
+  $('mbStats').onclick=()=>setTab('coupon');
+  RANGES.forEach(([id,out,fmt])=>{$(id).addEventListener('input',e=>{state.settings[id]=+e.target.value;paintRange(e.target);$(out).textContent=fmt(+e.target.value);update();});});
+  $('strategySelect').onchange=e=>{state.settings.strategy=e.target.value;update();};
+  $('doublesMinus').onclick=()=>{state.settings.doubles=clamp(state.settings.doubles-1,0,6);$('doublesVal').textContent=state.settings.doubles;update();};
+  $('doublesPlus').onclick=()=>{state.settings.doubles=clamp(state.settings.doubles+1,0,6);$('doublesVal').textContent=state.settings.doubles;update();};
+  $('colSelect').onchange=e=>{state.settings.col=+e.target.value;update();};
+  $('bankInput').oninput=e=>{state.settings.bank=Math.max(0,+e.target.value||0);update();};
+  $('srcToggle').onchange=e=>{state.settings.showSrc=e.target.checked;update();};
+  $('btnResetModel').onclick=()=>{['wB','temp','rake'].forEach(k=>state.settings[k]=DEF[k]);syncControls();update();toast('Настройки сброшены','info');};
+  $('btnRefresh').onclick=()=>autoRefresh(true);
+  $('syncChip').onclick=()=>autoRefresh(true);
+  $('btnSave').onclick=saveTicket;$('btnExport').onclick=exportJSON;$('btnCopy').onclick=copyTicket;
+  $('btnImport').onclick=()=>$('fileImport').click();
+  $('fileImport').onchange=e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value='';};
+  $('searchInput').oninput=e=>{state.ui.search=e.target.value;renderMatches();};
+  $('leagueFilter').onchange=e=>{state.ui.league=e.target.value;renderMatches();};
+  $('sortSelect').onchange=e=>{state.ui.sort=e.target.value;renderMatches();};
+  $('resetFilters').onclick=()=>{state.ui.search='';state.ui.league='all';$('searchInput').value='';$('leagueFilter').value='all';renderMatches();};
+  $('matchList').addEventListener('click',e=>{const pb=e.target.closest('[data-pick]');if(pb){const[i,o]=pb.dataset.pick.split(',').map(Number);manualPick(i,o);return;}const ib=e.target.closest('[data-info]');if(ib)openDrawer(+ib.dataset.info);});
+  $('matchList').addEventListener('change',e=>{const cb=e.target.closest('[data-check]');if(cb){const i=+cb.dataset.check;cb.checked?state.ui.selected.add(i):state.ui.selected.delete(i);updateBulk();}});
+  $('bulkFav').onclick=()=>{state.ui.selected.forEach(i=>{const p=[0,0,0];p[argmax(state.cache[i].fin)]=1;state.picks[i]=p;});setStrategy('manual');update();toast('Фаворит применён','success');};
+  $('bulkDouble').onclick=()=>{state.ui.selected.forEach(i=>{const fin=state.cache[i].fin,best=argmax(fin);const second=fin.map((p,o)=>o===best?-1:p).indexOf(Math.max(...fin.map((p,o)=>o===best?-1:p)));const p=[0,0,0];p[best]=1;p[second]=1;state.picks[i]=p;});setStrategy('manual');update();toast('Двойки применены','success');};
+  $('bulkClear').onclick=()=>{const snap=clone(state.picks);state.ui.selected.forEach(i=>state.picks[i]=[0,0,0]);setStrategy('manual');update();toast('Исходы очищены','warn',()=>{state.picks=snap;update();});};
+  $('bulkClose').onclick=()=>{state.ui.selected.clear();renderMatches();updateBulk();};
+  $('drawerClose').onclick=closeDrawer;$('scrim').onclick=closeDrawer;
+  $('drawerPrev').onclick=()=>{if(state.ui.drawer!==null){state.ui.drawer=(state.ui.drawer+14)%15;renderDrawer();}};
+  $('drawerNext').onclick=()=>{if(state.ui.drawer!==null){state.ui.drawer=(state.ui.drawer+1)%15;renderDrawer();}};
+  document.onkeydown=e=>{if(e.key==='Escape'&&state.ui.drawer!==null)closeDrawer();};
+  $('drawerBody').addEventListener('click',e=>{const pk=e.target.closest('[data-dpick]');if(pk&&state.ui.drawer!==null){manualPick(state.ui.drawer,+pk.dataset.dpick);return;}if(e.target.closest('[data-drec]')&&state.ui.drawer!==null){const i=state.ui.drawer,p=[0,0,0];p[argmax(state.cache[i].fin)]=1;state.picks[i]=p;setStrategy('manual');update();}});
+  $('btRun').onclick=runBacktest;
+  $('btnWarm').onclick=warmStart;
+  $('btnResetLearn').onclick=()=>{const snap=clone(state.learn);state.learn={journal:[],calib:{bk:[],pin:[],pool:[],blend:[]}};state.settings.wB=DEF.wB;syncControls();update();renderLearn();toast('Обучение сброшено','warn',()=>{state.learn=snap;syncControls();update();renderLearn();});};
+  $('btnLearn').onclick=()=>{
+    if(state.manualResult.some(v=>v<0)){toast('Введите все 15 исходов','warn');return;}
+    const draw={num:state.live.num,events:state.live.events.map((m,i)=>({...m,outcome:state.manualResult[i]}))};
+    const r=learnOnDraw(draw,'manual');
+    toast('Обучено на тираже №'+draw.num+': LL ансамбля '+r.llBlend.toFixed(3)+', вес БК '+r.wBefore+'→'+r.wAfter,'success');
+    state.manualResult=new Array(15).fill(-1);renderLearn();
+  };
+  $('resultGrid').addEventListener('click',e=>{const b=e.target.closest('[data-res]');if(!b)return;const[i,o]=b.dataset.res.split(',').map(Number);state.manualResult[i]=o;renderLearn();});
+  $('savedList').addEventListener('click',e=>{
+    const load=e.target.closest('[data-load]');if(load){const sv=state.saved[+load.dataset.load];state.picks=clone(sv.picks);state.settings.col=sv.col||state.settings.col;setStrategy('manual');syncControls();update();setTab('draw');toast('Купон «'+esc(sv.name)+'» загружен','success');return;}
+    const del=e.target.closest('[data-del]');if(del){const i=+del.dataset.del,sv=state.saved[i];state.saved.splice(i,1);persist();renderSaved();toast('Купон удалён','warn',()=>{state.saved.splice(Math.min(i,state.saved.length),0,sv);persist();renderSaved();});return;}
+    const up=e.target.closest('[data-up]');if(up){const i=+up.dataset.up;if(i>0){[state.saved[i-1],state.saved[i]]=[state.saved[i],state.saved[i-1]];persist();renderSaved();}return;}
+    const dn=e.target.closest('[data-down]');if(dn){const i=+dn.dataset.down;if(i<state.saved.length-1){[state.saved[i+1],state.saved[i]]=[state.saved[i],state.saved[i+1]];persist();renderSaved();}}});
+  $('savedList').addEventListener('change',e=>{const rn=e.target.closest('[data-rename]');if(rn){state.saved[+rn.dataset.rename].name=rn.value.trim()||'Без имени';persist();renderSaved();}});
+  let dragIdx=null;
+  $('savedList').addEventListener('dragstart',e=>{const c=e.target.closest('.save-card');if(!c)return;dragIdx=+c.dataset.si;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+  $('savedList').addEventListener('dragover',e=>{e.preventDefault();const c=e.target.closest('.save-card');[...$('savedList').children].forEach(x=>x.classList.remove('drop-before'));if(c&&+c.dataset.si!==dragIdx)c.classList.add('drop-before');});
+  $('savedList').addEventListener('drop',e=>{e.preventDefault();const c=e.target.closest('.save-card');if(c&&dragIdx!==null){const to=+c.dataset.si;const[m]=state.saved.splice(dragIdx,1);state.saved.splice(to,0,m);persist();renderSaved();}dragIdx=null;});
+  $('savedList').addEventListener('dragend',()=>{dragIdx=null;[...$('savedList').children].forEach(x=>x.classList.remove('dragging','drop-before'));});
+  if('ResizeObserver' in window){new ResizeObserver(()=>{drawSim();drawBacktest();drawWeight();}).observe(document.body);}
+  else window.addEventListener('resize',()=>{drawSim();drawBacktest();drawWeight();});
+}
+function init(){
+  loadPersist();
+  if(!state.picks.length)state.picks=state.live.events.map(()=>[0,0,0]);
+  syncControls();renderHero();renderSync();
+  computeModel();if(state.settings.strategy!=='manual')applyStrategy();computeAnalytics();
+  if(!state.saved.length){
+    const fav=state.cache.map(c=>{const p=[0,0,0];p[argmax(c.fin)]=1;return p;});
+    const anti=state.cache.map(c=>{const p=[0,0,0];p[argmax(c.value)]=1;return p;});
+    const today=new Date().toLocaleDateString('ru-RU');
+    state.saved=[{id:1,name:'Фавориты · база',picks:fav,strategy:'fav',col:50,date:today},{id:2,name:'Анти-публика · вэлью',picks:anti,strategy:'anti',col:50,date:today}];
+  }
+  bindEvents();
+  renderMatches();renderTicket();renderAnalytics();renderCoupon();renderSaved();renderLearn();updateBulk();
+  countUp($('jackpotVal'),state.live.jackpot,1100);
+  tickCd();setInterval(tickCd,1000);
+  scheduleSim();persist();
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
+  else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  setTimeout(()=>autoRefresh(false),1200);
+  setInterval(()=>autoRefresh(false),5*60*1000);
+}
+init();
+</script>
+</body>
+</html>
